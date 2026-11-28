@@ -4,6 +4,29 @@ const DATA_PATH = "data/maps/optimized/";
     const mapElement = document.getElementById("preview-map");
     if (!mapElement) return;
 
+    // Mappa, stili e tessere arrivano da servizi esterni: attendi il consenso
+    // raccolto dal banner iniziale prima di contattarli.
+    function waitForConsent() {
+        const consent = window.PescaLifeConsent;
+        if (!consent || consent.isGranted()) return Promise.resolve();
+        return new Promise(resolve => consent.whenGranted(resolve));
+    }
+
+    function loadMapLibreStyles() {
+        const url = "https://unpkg.com/maplibre-gl@6.17.0/dist/maplibre-gl.css";
+        if (document.querySelector(`link[rel="stylesheet"][href="${url}"]`)) return Promise.resolve();
+        return new Promise(resolve => {
+            const link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = url;
+            link.addEventListener("load", resolve, { once: true });
+            link.addEventListener("error", resolve, { once: true });
+            document.head.append(link);
+        });
+    }
+
+    await waitForConsent();
+
     const status = document.getElementById("map-status");
     const locationButton = document.getElementById("map-location");
     const searchInput = document.getElementById("map-search");
@@ -37,7 +60,14 @@ const DATA_PATH = "data/maps/optimized/";
         "Apri “Aspetto e informazioni” per scegliere lo stile, attivare il terreno 3D o mostrare i livelli.",
         "Avvicinati e tocca un corso d’acqua per leggerne il nome e la tipologia."
     ];
-    const bounds = [[10.462678, 42.958743], [11.199693, 43.497429]];
+    // Limite massimo di navigazione: i 18 comuni del progetto più un piccolo margine
+    // (circa 5%). Tenere la mappa su quest'area evita di caricare tessere inutili e di
+    // poter vagare sul resto del mondo, dove non c'è nulla da leggere.
+    const areaBounds = [[10.44425, 42.94528], [11.21812, 43.5109]];
+    // Cartografia tematica CTR disponibile in data/maps/optimized (idrografia, specchi
+    // d'acqua, aree viarie, toponimi): lon 10,4479–11,0824, lat 43,1490–43,4490.
+    // La vista iniziale si ferma qui, dove ci sono i dati da leggere.
+    const dataBounds = [[10.4479, 43.149], [11.08239, 43.44902]];
     const definitions = {
         waterways: { file: "hydrography.geojson", source: "waterways-source" },
         waterbodies: { file: "water-bodies.geojson", source: "waterbodies-source" },
@@ -483,6 +513,7 @@ const DATA_PATH = "data/maps/optimized/";
     }
 
     let maplibregl;
+    await loadMapLibreStyles();
     try {
         maplibregl = await import("https://unpkg.com/maplibre-gl@6.17.0/dist/maplibre-gl.mjs");
     } catch (error) {
@@ -992,6 +1023,10 @@ const DATA_PATH = "data/maps/optimized/";
 
         const label = (params.get("nome") || "").trim().slice(0, 100) || placeId;
         const center = [longitude, latitude];
+        if (!isInsideArea(center)) {
+            setStatus(`La posizione indicata per ${label} è fuori dall'area coperta dalla mappa.`, true);
+            return;
+        }
         searchInput.value = label;
         if (selectedMarker) selectedMarker.remove();
         selectedMarker = new maplibregl.Marker({ element: createSearchMarkerElement(label), anchor: "bottom" })
@@ -1127,14 +1162,23 @@ const DATA_PATH = "data/maps/optimized/";
         }, { once: true });
     }
 
+    // I collegamenti con coordinate e la geolocalizzazione devono restare nell'area coperta.
+    function isInsideArea(center) {
+        const [[west, south], [east, north]] = areaBounds;
+        return center[0] >= west && center[0] <= east && center[1] >= south && center[1] <= north;
+    }
+
     try {
         map = new maplibregl.Map({
             container: mapElement,
             style: mapStyles.positron,
-            center: [10.83, 43.23],
-            zoom: 8.5,
-            minZoom: 7,
+            center: [10.7651, 43.299],
+            zoom: 10,
+            // Il limite effettivo di zoom-out è dato da maxBounds; questo resta un minimo di sicurezza.
+            minZoom: 8,
             maxZoom: 17,
+            maxBounds: areaBounds,
+            renderWorldCopies: false,
             cooperativeGestures: true,
             attributionControl: { compact: false },
             locale: {
@@ -1158,6 +1202,8 @@ const DATA_PATH = "data/maps/optimized/";
     mapReady = new Promise(resolve => map.once("style.load", resolve));
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: false }), "top-right");
     map.addControl(new maplibregl.ScaleControl({ maxWidth: 120, unit: "metric" }), "bottom-left");
+    // Riallinea la camera ai limiti dopo un cambio di dimensione (es. mappa espansa).
+    map.on("resize", () => map.setMaxBounds(areaBounds));
 
     const hideMapLoading = () => {
         if (!mapLoading) return;
@@ -1181,7 +1227,7 @@ const DATA_PATH = "data/maps/optimized/";
         if (!initialStyleLoaded) {
             initialStyleLoaded = true;
             if (terrain3dInput.checked) applyTerrain3d();
-            map.fitBounds(bounds, { padding: 36, maxZoom: 9.5, duration: 0 });
+            map.fitBounds(dataBounds, { padding: 24, duration: 0 });
             const initialKeys = layerInputs.filter(input => input.checked).map(input => input.dataset.mapLayer);
             Promise.allSettled(initialKeys.map(key => ensureLayer(key))).then(results => {
                 const errors = results.filter(result => result.status === "rejected")
@@ -1327,6 +1373,11 @@ const DATA_PATH = "data/maps/optimized/";
         navigator.geolocation.getCurrentPosition(
             position => {
                 const center = [position.coords.longitude, position.coords.latitude];
+                if (!isInsideArea(center)) {
+                    setStatus("La tua posizione è fuori dall'area coperta dalla mappa, limitata alla Val di Cecina.", true);
+                    locationButton.disabled = false;
+                    return;
+                }
                 map.flyTo({ center, zoom: 13, duration: 700 });
                 if (selectedMarker) selectedMarker.remove();
                 selectedMarker = new maplibregl.Marker({ color: "#287a49" })

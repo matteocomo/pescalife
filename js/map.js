@@ -2,6 +2,13 @@
     const mapElement = document.getElementById("water-map");
     if (!mapElement) return;
 
+    // Le risorse della mappa arrivano da servizi esterni: attendi il consenso
+    // raccolto dal banner iniziale prima di contattarli.
+    const consent = window.PescaLifeConsent;
+    if (consent && !consent.isGranted()) {
+        await new Promise(resolve => consent.whenGranted(resolve));
+    }
+
     const status = document.getElementById("map-status");
     const resetButton = document.getElementById("map-reset");
     const checkboxes = [...document.querySelectorAll("[data-map-layer]")];

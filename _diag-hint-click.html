@@ -32,7 +32,15 @@
             if (!doc) return;
             const dialog = doc.getElementById("entry-dialog");
             const accept = doc.getElementById("entry-accept");
-            if (dialog && !dialog.hidden && accept) { accept.click(); return; }
+            const consentCheck = doc.getElementById("entry-consent-check");
+            if (dialog && !dialog.hidden) {
+                if (consentCheck && !consentCheck.checked) {
+                    consentCheck.checked = true;
+                    consentCheck.dispatchEvent(new win.Event("change", { bubbles: true }));
+                    return;
+                }
+                if (accept && !accept.disabled) { accept.click(); return; }
+            }
             const guide = doc.getElementById("map-guide");
             if (guide && guide.open) {
                 const skip = doc.getElementById("map-guide-skip");

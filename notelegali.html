@@ -12,22 +12,10 @@
     <link rel="apple-touch-icon" href="assets/favicon-pescalife/apple-touch-icon.png">
     <link rel="manifest" href="assets/favicon-pescalife/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
-    <link rel="stylesheet" href="css/style.css?v=back-to-top-1">
-        <script src="js/site.js?v=back-to-top-1" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=consent-1">
+        <script src="js/site.js?v=consent-1" defer></script>
 </head>
 <body>
-    <div id="entry-dialog" class="entry-dialog" role="dialog" aria-modal="true" aria-labelledby="entry-title" aria-describedby="entry-description" hidden>
-        <div class="entry-dialog-panel">
-            <h2 id="entry-title">Prima di entrare</h2>
-            <div id="entry-description">
-                <p>🛠️ <strong>Sito in sviluppo:</strong> PescaLife è un portale amatoriale, non ufficiale e senza scopo di lucro. Potresti trovare sezioni incomplete, non aggiornate o piccoli malfunzionamenti.</p>
-                <p>⚠️ <strong>Regole e responsabilità:</strong> I contenuti sono puramente informativi. Controlla sempre le fonti ufficiali per licenze, divieti, misure e ordinanze prima di andare in acqua. Pesca in sicurezza e a tuo rischio.</p>
-            </div>
-            <button type="button" class="btn btn-primary" id="entry-accept">Ho capito, entra</button>
-            <a class="entry-dialog-link" href="notelegali.html" id="entry-legal-link">Note legali e privacy</a>
-        </div>
-    </div>
-
     <header>
         <div class="content">
             <div class="logo-group">
@@ -76,8 +64,22 @@
                 <h3>Informazioni e responsabilità</h3>
                 <p>Non è garantita la completezza o l'attualità dei contenuti. L'utente deve verificare le norme ufficiali prima di pescare; l'uso delle informazioni avviene a proprio rischio. Non si assume responsabilità per danni o sanzioni derivanti dall'uso delle informazioni pubblicate.</p>
                 <h3>Privacy</h3>
-                <p>Il diario è salvato solo nel browser dell'utente (localStorage) e può essere cancellato in ogni momento. localStorage ricorda anche la conferma del banner iniziale nelle visite successive; cancellando i dati del sito il banner comparirà di nuovo. Alcune funzionalità possono caricare risorse da servizi di terzi; i link esterni portano a siti regolati dalle rispettive informative e condizioni.</p>
-                <p>La <a href="mappa.html">mappa delle acque interne</a> carica le mappe di base da servizi esterni OpenFreeMap e OpenTopoMap: le richieste possono comunicare a tali servizi l'indirizzo IP e l'area geografica visualizzata. La funzione di geolocalizzazione si attiva solo se richiesta dall'utente e autorizzata dal browser; PescaLife non salva la posizione, ma le richieste delle mappe esterne riguardano l'area centrata. La ricerca di comuni e toponimi usa invece i dati locali e non invia il testo cercato a un geocoder.</p>
+                <p>Il diario di pesca è salvato solo nel browser dell'utente (localStorage) e può essere cancellato in ogni momento. Nello stesso archivio locale viene memorizzata la conferma dell'avviso iniziale, così non viene mostrato a ogni pagina. Cancellando i dati del sito l'avviso comparirà di nuovo.</p>
+                <h3>Cookie e servizi esterni</h3>
+                <p>PescaLife non usa cookie di profilazione, cookie statistici o pubblicitari e non incorpora strumenti di analisi. Le uniche informazioni salvate nel browser sono dati tecnici in localStorage, relativi al diario (<code>pescalife_diary_v1</code>), alla cache delle previsioni Open-Meteo (<code>pescalife_environment_v1:*</code>), allo stato della guida della mappa (<code>pescalife-map-guide-seen</code>) e alla conferma dell'avviso (<code>pescalife_entry_notice_v3</code>).</p>
+                <p>Dopo l'accettazione dell'avviso iniziale, mappa, condizioni ambientali e configuratore 3D caricano risorse da servizi esterni che, come qualsiasi richiesta web, ricevono l'indirizzo IP e dati tecnici come browser, sistema operativo, pagina di provenienza e area visualizzata:</p>
+                <ul>
+                    <li><strong>MapLibre GL JS</strong> (unpkg.com): codice e foglio di stile della mappa interattiva.</li>
+                    <li><strong>OpenFreeMap</strong>: tessere, stili e caratteri della mappa.</li>
+                    <li><strong>OpenTopoMap</strong>, con dati OpenStreetMap: tessere della vista “Rilievi”.</li>
+                    <li><strong>Mapzen Terrain Tiles</strong> (Amazon S3): dati di quota per la vista 3D della mappa.</li>
+                    <li><strong>Open-Meteo</strong> (API Forecast e Marine): previsioni meteo e marine.</li>
+                    <li><strong>jsDelivr</strong>: moduli three.js del configuratore 3D dell'attrezzatura.</li>
+                    <li><strong>Web3Forms</strong>: invio facoltativo del modulo di segnalazione.</li>
+                </ul>
+                <p>Se l'avviso iniziale non viene accettato, queste risorse non vengono caricate: mappa, previsioni meteo e configuratore 3D restano non disponibili, mentre il resto dei contenuti è consultabile. Questa informativa è accessibile senza accettare l'avviso. I link a siti esterni portano a pagine regolate dalle rispettive informative.</p>
+                <p>La geolocalizzazione della mappa si attiva solo se richiesta dall'utente e autorizzata dal browser; PescaLife non salva la posizione, ma le richieste delle mappe esterne riguardano l'area centrata. La ricerca di comuni e toponimi usa dati locali e non invia il testo cercato a un geocoder.</p>
+                <button type="button" class="btn btn-secondary" id="reset-consent">Rivedi l'avviso su cookie e servizi esterni</button>
                 <h3 id="segnalazioni">Segnalazioni e suggerimenti</h3>
                 <p>Il modulo di segnalazione non richiede nome o email: non inserire dati personali nel messaggio. Quando il servizio è attivo, l'invio trasmette il testo a Web3Forms, che può trattare dati tecnici come l'indirizzo IP. Non è quindi garantito l'anonimato assoluto. Consulta l'<a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">informativa privacy di Web3Forms</a>. Il modulo richiede JavaScript.</p>
                 <h3>Contenuti e marchi</h3>

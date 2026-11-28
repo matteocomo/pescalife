@@ -16,6 +16,10 @@ I dati CTR derivano da 42 sezioni pertinenti all'area di lavoro, trasformate da 
 
 I conteggi, le dimensioni, la data di acquisizione e gli hash SHA-256 dei file distribuiti sono registrati in [`dataset-registry.csv`](./dataset-registry.csv).
 
+### File ottimizzati per la mappa
+
+La cartella `optimized/` contiene la versione usata da `mappa.html`, generata con `tools/optimize_geojson.py`: le coordinate sono arrotondate a 5 decimali (circa un metro, sufficiente alla scala 1:10.000 su web) e restano solo le proprietà lette dalla mappa (`name`, `section`, `label`, `code`). Il bbox viene ricalcolato sulle geometrie arrotondate. I file in `data/maps/` restano la copia integrale di riferimento; per rigenerare gli ottimizzati eseguire `python3 tools/optimize_geojson.py`.
+
 Le schede dei luoghi collegate alla mappa sono registrate in [`../luoghi/index.json`](../luoghi/index.json): `mapNames` identifica i nomi delle linee CTR e, quando occorre distinguere corsi omonimi, `mapSections` limita la selezione alle sezioni cartografiche elencate. Lo Sterza del bacino del Cecina usa questo filtro per escludere l'omonimo più a nord. L'evidenziazione mostra soltanto le linee nominate nei dati CTR disponibili, non garantisce la copertura integrale del corso e non indica divieti o accessi.
 
 ## Fonti e licenze
@@ -29,6 +33,8 @@ Le schede dei luoghi collegate alla mappa sono registrate in [`../luoghi/index.j
 La mappa offre tre stili vettoriali di [OpenFreeMap](https://openfreemap.org/quick_start/) (Liberty, Bright e Positron), una mappa topografica di [OpenTopoMap](https://www.opentopomap.org/about#verwendung) e, su richiesta, un terreno 3D ricavato dalle [Mapzen Terrain Tiles](https://github.com/tilezen/joerd) in formato Terrarium, ospitate nel bucket pubblico AWS `elevation-tiles-prod`. Le tessere altimetriche, basate su SRTM e altre fonti aperte secondo la zona, vengono richieste solo quando il terreno 3D è attivo; l'attribuzione viene mostrata sulla mappa. L'utente può regolare l'enfasi verticale per rendere più leggibili i rilievi, ma ciò non aumenta la precisione delle quote. Il modello è indicativo e non è adatto a misurazioni o navigazione di precisione. Rispettare le condizioni d'uso e i limiti dei servizi e verificare le attribuzioni/licenze dei dati sorgente prima della pubblicazione. In particolare, verificare la compatibilità della licenza CC BY-SA di OpenTopoMap con il prodotto finale. La modalità satellitare non è inclusa finché non viene individuato un servizio e una licenza adatti.
 
 La ricerca usa i GeoJSON locali e non invia il testo cercato a un geocoder. Se l'utente sceglie la geolocalizzazione, la posizione è richiesta dal browser su sua iniziativa e non viene salvata da PescaLife; il caricamento delle tessere sull'area risultante comporta comunque richieste ai servizi cartografici esterni.
+
+L'area navigabile è limitata ai 18 comuni del progetto con un piccolo margine (circa longitudine 10,44–11,22, latitudine 42,95–43,51), mentre la vista iniziale si ferma all'estensione dei dati CTR (circa longitudine 10,45–11,08, latitudine 43,15–43,45): la mappa non permette di allontanarsi fuori dal territorio di lavoro e non carica tessere del resto del mondo. Le posizioni richieste al di fuori di quest'area (geolocalizzazione o collegamenti con coordinate) vengono segnalate senza spostare la mappa.
 
 Il reticolo ufficiale regionale approvato con D.C.R. 24/2025 non è incluso in questi layer: la trasformazione da EPSG:3003 non è stata validata per l'uso web. Non usare la CTR come sostituto della rete aggiornata.
 

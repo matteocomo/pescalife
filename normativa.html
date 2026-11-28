@@ -12,23 +12,41 @@
     <link rel="apple-touch-icon" href="assets/favicon-pescalife/apple-touch-icon.png">
     <link rel="manifest" href="assets/favicon-pescalife/site.webmanifest">
     <meta name="theme-color" content="#ffffff">
-    <link rel="stylesheet" href="css/style.css?v=back-to-top-1">
-        <script src="js/site.js?v=back-to-top-1" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=consent-1">
+        <script src="js/site.js?v=consent-1" defer></script>
     <script src="js/normativa.js" defer></script>
 </head>
 <body>
     <div id="entry-dialog" class="entry-dialog" role="dialog" aria-modal="true" aria-labelledby="entry-title" aria-describedby="entry-description" hidden>
         <div class="entry-dialog-panel">
             <h2 id="entry-title">Prima di entrare</h2>
-            <div id="entry-description">
-                <p>🛠️ <strong>Sito in sviluppo:</strong> PescaLife è un portale amatoriale, non ufficiale e senza scopo di lucro. Potresti trovare sezioni incomplete, non aggiornate o piccoli malfunzionamenti.</p>
-                <p>⚠️ <strong>Regole e responsabilità:</strong> I contenuti sono puramente informativi. Controlla sempre le fonti ufficiali per licenze, divieti, misure e ordinanze prima di andare in acqua. Pesca in sicurezza e a tuo rischio.</p>
+            <div id="entry-description" class="entry-dialog-content">
+                <p class="entry-dialog-summary"><strong>Sito in sviluppo:</strong> progetto amatoriale e non ufficiale; alcune sezioni possono essere incomplete o non aggiornate.</p>
+                <p class="entry-dialog-summary"><strong>Regole e responsabilità:</strong> contenuti informativi. Verifica sempre fonti ufficiali, divieti e segnaletica prima di pescare.</p>
+                <section class="entry-consent" aria-labelledby="entry-consent-title">
+                    <h3 id="entry-consent-title">Cookie e servizi esterni</h3>
+                    <p>PescaLife non usa cookie di profilazione, pubblicità o statistiche. Nel browser salva solo dati tecnici (localStorage): diario di pesca, cache delle previsioni, preferenze della mappa e conferma di questo avviso.</p>
+                    <p>Mappa, meteo e configuratore 3D caricano risorse da servizi esterni che ricevono il tuo indirizzo IP e dati tecnici come browser e area visualizzata. Accettando autorizzi queste richieste; senza di esse tali funzioni non sono disponibili.</p>
+                    <ul class="entry-consent-services">
+                        <li><strong>MapLibre GL JS</strong> (unpkg.com): codice e stile della mappa.</li>
+                        <li><strong>OpenFreeMap</strong>: tessere, stili e caratteri della mappa.</li>
+                        <li><strong>OpenTopoMap</strong> (dati OpenStreetMap): vista “Rilievi”.</li>
+                        <li><strong>Mapzen Terrain Tiles</strong> (Amazon S3): rilievo 3D.</li>
+                        <li><strong>Open-Meteo</strong>: previsioni meteo e marine.</li>
+                        <li><strong>jsDelivr</strong>: moduli three.js del configuratore 3D.</li>
+                        <li><strong>Web3Forms</strong>: invio facoltativo delle segnalazioni.</li>
+                    </ul>
+                    <p class="entry-consent-more">Dettagli nell'<a href="notelegali.html" target="_blank" rel="noopener noreferrer">informativa su note legali e privacy</a>. I link esterni seguono le informative dei rispettivi siti.</p>
+                </section>
+                <label class="entry-consent-check">
+                    <input type="checkbox" id="entry-consent-check">
+                    <span>Ho letto e accetto le condizioni d'uso e il caricamento dei servizi esterni elencati.</span>
+                </label>
             </div>
-            <button type="button" class="btn btn-primary" id="entry-accept">Ho capito, entra</button>
-            <a class="entry-dialog-link" href="notelegali.html" id="entry-legal-link">Note legali e privacy</a>
+            <button type="button" class="btn btn-primary" id="entry-accept" disabled>Accetto e entro</button>
+            <p class="entry-dialog-footnote">La scelta viene ricordata in questo browser. Puoi rivederla dalle Note legali o cancellando i dati del sito.</p>
         </div>
     </div>
-
     <header>
         <div class="content">
             <div class="logo-group">

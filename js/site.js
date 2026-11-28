@@ -1,9 +1,42 @@
-const ENTRY_NOTICE_KEY = "pescalife_entry_notice_v2";
+const ENTRY_NOTICE_KEY = "pescalife_entry_notice_v3";
 
 // Inserire qui la access key pubblica del modulo Web3Forms per attivare l'invio.
 const WEB3FORMS_ACCESS_KEY = "";
 
 const byId = id => document.getElementById(id);
+
+// Consenso condiviso con i moduli che caricano servizi esterni (mappa, meteo,
+// configuratore 3D): le richieste partono solo dopo l'accettazione dell'avviso.
+const entryConsent = (() => {
+    let granted = false;
+    const waiting = [];
+    const grant = () => {
+        if (granted) return;
+        granted = true;
+        waiting.splice(0).forEach(callback => {
+            try { callback(); }
+            catch (error) { console.error("Errore nell'avvio dopo il consenso:", error); }
+        });
+    };
+    try {
+        if (localStorage.getItem(ENTRY_NOTICE_KEY) === "true") grant();
+    } catch (error) {
+        console.warn("localStorage non disponibile; l'avviso verrà mostrato.", error);
+    }
+    return {
+        isGranted: () => granted,
+        grant,
+        whenGranted(callback) {
+            if (granted) callback();
+            else waiting.push(callback);
+        }
+    };
+})();
+
+window.PescaLifeConsent = Object.freeze({
+    isGranted: entryConsent.isGranted,
+    whenGranted: entryConsent.whenGranted
+});
 
         function escapeHtml(value) {
             return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -35,38 +68,82 @@ const byId = id => document.getElementById(id);
         function setupEntryDialog() {
             const dialog = byId("entry-dialog");
             if (!dialog) return;
-            let accepted = false;
-            try { accepted = localStorage.getItem(ENTRY_NOTICE_KEY) === "true"; }
-            catch (error) { console.warn("localStorage non disponibile; il banner verrà mostrato."); }
-            if (accepted) return;
-            dialog.hidden = false;
-            document.body.classList.add("dialog-open");
-            byId("entry-accept").focus();
-
-            const close = () => {
-                try { localStorage.setItem(ENTRY_NOTICE_KEY, "true"); }
-                catch (error) { console.warn("Non è stato possibile memorizzare l'accettazione del banner in localStorage."); }
+            if (entryConsent.isGranted()) {
                 dialog.hidden = true;
                 document.body.classList.remove("dialog-open");
+                return;
+            }
+
+            const checkbox = byId("entry-consent-check");
+            const accept = byId("entry-accept");
+            if (!accept) return;
+
+            const syncAccept = () => {
+                accept.disabled = checkbox ? !checkbox.checked : false;
             };
-            byId("entry-accept").addEventListener("click", close);
-            byId("entry-legal-link").addEventListener("click", close);
+            syncAccept();
+            checkbox?.addEventListener("change", syncAccept);
+
+            dialog.hidden = false;
+            document.body.classList.add("dialog-open");
+            const panel = dialog.querySelector(".entry-dialog-panel");
+            const title = byId("entry-title");
+            if (title) {
+                title.setAttribute("tabindex", "-1");
+                title.focus({ preventScroll: true });
+                title.addEventListener("blur", () => title.removeAttribute("tabindex"), { once: true });
+            } else {
+                (checkbox || accept).focus({ preventScroll: true });
+            }
+            if (panel) panel.scrollTop = 0;
+
+            const close = () => {
+                if (checkbox && !checkbox.checked) {
+                    checkbox.focus();
+                    return;
+                }
+                try { localStorage.setItem(ENTRY_NOTICE_KEY, "true"); }
+                catch (error) { console.warn("Non è stato possibile memorizzare l'accettazione in localStorage."); }
+                dialog.hidden = true;
+                document.body.classList.remove("dialog-open");
+                entryConsent.grant();
+                const heading = document.querySelector("main h2, main h1");
+                if (heading) {
+                    heading.setAttribute("tabindex", "-1");
+                    heading.focus({ preventScroll: true });
+                    heading.addEventListener("blur", () => heading.removeAttribute("tabindex"), { once: true });
+                }
+            };
+            accept.addEventListener("click", close);
+
             dialog.addEventListener("keydown", event => {
-                if (event.key === "Enter" && event.target !== byId("entry-legal-link")) {
+                if (event.key !== "Tab") return;
+                const focusables = [...dialog.querySelectorAll("input:not([disabled]), button:not([disabled]), a[href]")]
+                    .filter(element => element.getClientRects().length > 0);
+                if (!focusables.length) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (event.shiftKey && document.activeElement === first) {
                     event.preventDefault();
-                    close();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                } else if (!focusables.includes(document.activeElement)) {
+                    event.preventDefault();
+                    (event.shiftKey ? last : first).focus();
                 }
-                if (event.key === "Tab") {
-                    const focusables = [byId("entry-accept"), byId("entry-legal-link")];
-                    const current = focusables.indexOf(document.activeElement);
-                    if (event.shiftKey && current <= 0) {
-                        event.preventDefault();
-                        focusables[focusables.length - 1].focus();
-                    } else if (!event.shiftKey && (current === focusables.length - 1 || current === -1)) {
-                        event.preventDefault();
-                        focusables[0].focus();
-                    }
-                }
+            });
+        }
+
+        function setupConsentReset() {
+            const button = byId("reset-consent");
+            if (!button) return;
+            button.addEventListener("click", () => {
+                try { localStorage.removeItem(ENTRY_NOTICE_KEY); }
+                catch (error) { console.warn("Non è stato possibile cancellare l'accettazione da localStorage.", error); }
+                if (byId("entry-dialog")) location.reload();
+                else location.assign("index.html");
             });
         }
 
@@ -321,6 +398,7 @@ const byId = id => document.getElementById(id);
             setupCreateFooterNavigation();
             setupSiteMenu();
             setupEntryDialog();
+            setupConsentReset();
             setupActiveNavigation();
             setupBackToTop();
             setupReleaseVersions();
