@@ -31,7 +31,7 @@
                     <ul class="entry-consent-services">
                         <li><strong>MapLibre GL JS</strong> (unpkg.com): codice e stile della mappa.</li>
                         <li><strong>OpenFreeMap</strong>: tessere, stili e caratteri della mappa.</li>
-                        <li><strong>OpenTopoMap</strong> (dati OpenStreetMap): vista “Rilievi”.</li>
+                        <li><strong>Esri World Imagery</strong>: vista satellitare del territorio.</li>
                         <li><strong>Mapzen Terrain Tiles</strong> (Amazon S3): rilievo 3D.</li>
                         <li><strong>Open-Meteo</strong>: previsioni meteo e marine.</li>
                         <li><strong>jsDelivr</strong>: moduli three.js del configuratore 3D.</li>
@@ -114,7 +114,7 @@
                             <label><input type="radio" name="map-style" value="liberty"><span><strong>Standard</strong><small>La mappa classica</small></span></label>
                             <label><input type="radio" name="map-style" value="bright"><span><strong>Stradale</strong><small>Più dettagli per orientarsi</small></span></label>
                             <label><input type="radio" name="map-style" value="positron" checked><span><strong>Chiara</strong><small>Ideale per leggere i corsi d’acqua</small></span></label>
-                            <label><input type="radio" name="map-style" value="terrain"><span><strong>Rilievi</strong><small>Terreno e nomi dei corsi d’acqua</small></span></label>
+                            <label><input type="radio" name="map-style" value="satellite"><span><strong>Satellitare</strong><small>Vista reale del territorio</small></span></label>
                             <label><input type="checkbox" id="map-terrain-3d"><span><strong>Rilievo 3D</strong><small>Inclina la mappa e mostra le forme del terreno</small></span></label>
                             <div class="terrain-3d-settings" id="map-terrain-3d-settings" hidden>
                                 <p>Il modello altimetrico è indicativo e ha dettaglio variabile. L’enfasi cambia l’aspetto, non la precisione delle quote.</p>
@@ -126,11 +126,11 @@
 
                         <fieldset class="map-layer-controls" aria-label="Livelli informativi">
                             <legend>Livelli da mostrare</legend>
-                            <label class="checkbox-effect"><input type="checkbox" data-map-layer="waterways" checked><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M 0 16 V 56 A 8 8 90 0 0 8 64 H 56 A 8 8 90 0 0 64 56 V 8 A 8 8 90 0 0 56 0 H 8 A 8 8 90 0 0 0 8 V 16 L 32 48 L 64 16 V 8 A 8 8 90 0 0 56 0 H 8 A 8 8 90 0 0 0 8 V 56 A 8 8 90 0 0 8 64 H 56 A 8 8 90 0 0 64 56 V 16" pathLength="575.0541381835938" class="path"></path></svg><span class="layer-key layer-key-water"></span><span>Corsi d’acqua</span></label>
-                            <label class="checkbox-effect"><input type="checkbox" data-map-layer="waterbodies" checked><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M 0 16 V 56 A 8 8 90 0 0 8 64 H 56 A 8 8 90 0 0 64 56 V 8 A 8 8 90 0 0 56 0 H 8 A 8 8 90 0 0 0 8 V 16 L 32 48 L 64 16 V 8 A 8 8 90 0 0 56 0 H 8 A 8 8 90 0 0 0 8 V 56 A 8 8 90 0 0 8 64 H 56 A 8 8 90 0 0 64 56 V 16" pathLength="575.0541381835938" class="path"></path></svg><span class="layer-key layer-key-lake"></span><span>Specchi d’acqua</span></label>
-                            <label class="checkbox-effect"><input type="checkbox" data-map-layer="places" checked><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M 0 16 V 56 A 8 8 90 0 0 8 64 H 56 A 8 8 90 0 0 64 56 V 8 A 8 8 90 0 0 56 0 H 8 A 8 8 90 0 0 0 8 V 16 L 32 48 L 64 16 V 8 A 8 8 90 0 0 56 0 H 8 A 8 8 90 0 0 0 8 V 56 A 8 8 90 0 0 8 64 H 56 A 8 8 90 0 0 64 56 V 16" pathLength="575.0541381835938" class="path"></path></svg><span class="layer-key layer-key-place"></span><span>Toponimi locali</span></label>
-                            <label class="checkbox-effect"><input type="checkbox" data-map-layer="communes" checked><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M 0 16 V 56 A 8 8 90 0 0 8 64 H 56 A 8 8 90 0 0 64 56 V 8 A 8 8 90 0 0 56 0 H 8 A 8 8 90 0 0 0 8 V 16 L 32 48 L 64 16 V 8 A 8 8 90 0 0 56 0 H 8 A 8 8 90 0 0 0 8 V 56 A 8 8 90 0 0 8 64 H 56 A 8 8 90 0 0 64 56 V 16" pathLength="575.0541381835938" class="path"></path></svg><span class="layer-key layer-key-boundary"></span><span>Confini comunali</span></label>
-                            <label class="checkbox-effect"><input type="checkbox" data-map-layer="roads"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M 0 16 V 56 A 8 8 90 0 0 8 64 H 56 A 8 8 90 0 0 64 56 V 8 A 8 8 90 0 0 56 0 H 8 A 8 8 90 0 0 0 8 V 16 L 32 48 L 64 16 V 8 A 8 8 90 0 0 56 0 H 8 A 8 8 90 0 0 0 8 V 56 A 8 8 90 0 0 8 64 H 56 A 8 8 90 0 0 64 56 V 16" pathLength="575.0541381835938" class="path"></path></svg><span class="layer-key layer-key-road"></span><span>Aree viarie</span></label>
+                            <label class="checkbox-effect"><input type="checkbox" data-map-layer="waterways" checked><span class="layer-key layer-key-water"></span><span>Corsi d’acqua</span></label>
+                            <label class="checkbox-effect"><input type="checkbox" data-map-layer="waterbodies" checked><span class="layer-key layer-key-lake"></span><span>Specchi d’acqua</span></label>
+                            <label class="checkbox-effect"><input type="checkbox" data-map-layer="places" checked><span class="layer-key layer-key-place"></span><span>Toponimi locali</span></label>
+                            <label class="checkbox-effect"><input type="checkbox" data-map-layer="communes" checked><span class="layer-key layer-key-boundary"></span><span>Confini comunali</span></label>
+                            <label class="checkbox-effect"><input type="checkbox" data-map-layer="roads"><span class="layer-key layer-key-road"></span><span>Aree viarie</span></label>
                         </fieldset>
                     </div>
                 </details>

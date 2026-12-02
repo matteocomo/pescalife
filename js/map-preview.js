@@ -60,6 +60,7 @@ const DATA_PATH = "data/maps/optimized/";
         "Apri “Aspetto e informazioni” per scegliere lo stile, attivare il terreno 3D o mostrare i livelli.",
         "Avvicinati e tocca un corso d’acqua per leggerne il nome e la tipologia."
     ];
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     // Limite massimo di navigazione: i 18 comuni del progetto più un piccolo margine
     // (circa 5%). Tenere la mappa su quest'area evita di caricare tessere inutili e di
     // poter vagare sul resto del mondo, dove non c'è nulla da leggere.
@@ -76,8 +77,6 @@ const DATA_PATH = "data/maps/optimized/";
         communes: { file: "communes.geojson", source: "communes-source" }
     };
     const terrainSourceId = "terrain-dem";
-    const terrainHillshadeSourceId = "terrain-dem-hillshade";
-    const terrainHillshadeLayerId = "terrain-hillshade";
     const layerIds = {
         waterbodies: ["waterbodies-fill", "waterbodies-outline"],
         roads: ["roads-fill"],
@@ -96,23 +95,20 @@ const DATA_PATH = "data/maps/optimized/";
         liberty: "https://tiles.openfreemap.org/styles/liberty",
         bright: "https://tiles.openfreemap.org/styles/bright",
         positron: "https://tiles.openfreemap.org/styles/positron",
-        terrain: {
+        satellite: {
             version: 8,
-            glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
             sources: {
-                "base-terrain": {
+                "base-satellite": {
                     type: "raster",
                     tiles: [
-                        "https://a.tile.opentopomap.org/{z}/{x}/{y}.png",
-                        "https://b.tile.opentopomap.org/{z}/{x}/{y}.png",
-                        "https://c.tile.opentopomap.org/{z}/{x}/{y}.png"
+                        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
                     ],
                     tileSize: 256,
-                    maxzoom: 17,
-                    attribution: 'Kartendaten: &copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, SRTM | Kartendarstellung: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC-BY-SA</a>)'
+                    maxzoom: 19,
+                    attribution: 'Immagini: &copy; <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics e altri'
                 }
             },
-            layers: [{ id: "base-terrain-layer", type: "raster", source: "base-terrain" }]
+            layers: [{ id: "base-satellite-layer", type: "raster", source: "base-satellite" }]
         }
     };
     const dataPromises = new Map();
@@ -335,7 +331,7 @@ const DATA_PATH = "data/maps/optimized/";
 
     function updateControlSummaries() {
         const selectedStyle = styleInputs.find(input => input.checked);
-        const styleNames = { liberty: "Standard", bright: "Stradale", positron: "Chiara", terrain: "Rilievi" };
+        const styleNames = { liberty: "Standard", bright: "Stradale", positron: "Chiara", satellite: "Satellitare" };
         const enabledLayers = layerInputs.filter(input => input.checked).length;
         if (selectedStyle) {
             const terrainLabel = terrain3dInput.checked ? ` · 3D ${terrainExaggerationInput.value}×` : "";
@@ -366,43 +362,26 @@ const DATA_PATH = "data/maps/optimized/";
         try {
             if (terrain3dInput.checked) {
                 if (!map.getSource(terrainSourceId)) addTerrainSource(terrainSourceId);
-                if (!map.getSource(terrainHillshadeSourceId)) addTerrainSource(terrainHillshadeSourceId);
-                if (!map.getLayer(terrainHillshadeLayerId)) {
-                    const firstSymbolLayer = map.getStyle().layers.find(layer => layer.type === "symbol");
-                    const hillshade = {
-                        id: terrainHillshadeLayerId,
-                        type: "hillshade",
-                        source: terrainHillshadeSourceId,
-                        paint: {
-                            "hillshade-exaggeration": 0.35,
-                            "hillshade-shadow-color": "#53645d",
-                            "hillshade-highlight-color": "#fffdf3"
-                        }
-                    };
-                    if (firstSymbolLayer) map.addLayer(hillshade, firstSymbolLayer.id);
-                    else map.addLayer(hillshade);
-                }
                 map.setTerrain({
                     source: terrainSourceId,
                     exaggeration: Number(terrainExaggerationInput.value)
                 });
             } else {
                 map.setTerrain(null);
-                if (map.getLayer(terrainHillshadeLayerId)) map.removeLayer(terrainHillshadeLayerId);
                 if (map.getSource(terrainSourceId)) map.removeSource(terrainSourceId);
-                if (map.getSource(terrainHillshadeSourceId)) map.removeSource(terrainHillshadeSourceId);
             }
             terrain3dSettings.hidden = !terrain3dInput.checked;
-            if (updateCamera) map.easeTo({ pitch: terrain3dInput.checked ? 60 : 0, duration: 500 });
+            if (updateCamera) map.easeTo({
+                pitch: terrain3dInput.checked ? 45 : 0,
+                duration: prefersReducedMotion.matches ? 0 : 300
+            });
             updateControlSummaries();
         } catch (error) {
             console.error("Impossibile attivare il terreno 3D:", error);
             terrain3dInput.checked = false;
             terrain3dSettings.hidden = true;
             map.setTerrain(null);
-            if (map.getLayer(terrainHillshadeLayerId)) map.removeLayer(terrainHillshadeLayerId);
             if (map.getSource(terrainSourceId)) map.removeSource(terrainSourceId);
-            if (map.getSource(terrainHillshadeSourceId)) map.removeSource(terrainHillshadeSourceId);
             setStatus("Terreno 3D non disponibile. Controlla la connessione e riprova.", true);
             updateControlSummaries();
         }
@@ -428,8 +407,7 @@ const DATA_PATH = "data/maps/optimized/";
     function updatePlaceLayerVisibility() {
         if (!map || !map.getLayer("places-detail-labels") || !map.getLayer("places-water-labels")) return;
         const placesEnabled = layerInputs.find(input => input.dataset.mapLayer === "places")?.checked;
-        const isTerrain = styleInputs.find(input => input.checked)?.value === "terrain";
-        map.setLayoutProperty("places-detail-labels", "visibility", placesEnabled && !isTerrain ? "visible" : "none");
+        map.setLayoutProperty("places-detail-labels", "visibility", placesEnabled ? "visible" : "none");
         map.setLayoutProperty("places-water-labels", "visibility", placesEnabled ? "visible" : "none");
     }
 
@@ -463,8 +441,7 @@ const DATA_PATH = "data/maps/optimized/";
             } else if (key === "waterbodies") {
                 addLegendItem(legend, layerLegendLabels[key], "map-legend-waterbody");
             } else if (key === "places") {
-                const isTerrain = styleInputs.find(style => style.checked)?.value === "terrain";
-                addLegendItem(legend, isTerrain ? "Nomi idrografici" : layerLegendLabels[key], "map-legend-place");
+                addLegendItem(legend, layerLegendLabels[key], "map-legend-place");
             } else if (key === "communes") {
                 addLegendItem(legend, layerLegendLabels[key], "map-legend-boundary");
             } else if (key === "roads") {
@@ -915,10 +892,11 @@ const DATA_PATH = "data/maps/optimized/";
         })(feature.geometry.coordinates);
         if (!count) return;
         const mapBounds = [[featureBounds[0], featureBounds[1]], [featureBounds[2], featureBounds[3]]];
+        const duration = prefersReducedMotion.matches ? 0 : 420;
         if (featureBounds[0] === featureBounds[2] && featureBounds[1] === featureBounds[3]) {
-            map.flyTo({ center: mapBounds[0], zoom: 13, duration: 700 });
+            map.flyTo({ center: mapBounds[0], zoom: 13, duration });
         } else {
-            map.fitBounds(mapBounds, { padding: 70, maxZoom: 13, duration: 700 });
+            map.fitBounds(mapBounds, { padding: 70, maxZoom: 13, duration });
         }
     }
 
@@ -961,7 +939,7 @@ const DATA_PATH = "data/maps/optimized/";
             .setPopup(new maplibregl.Popup({ offset: 30 }).setText(`${item.label} · risultato cartografico, non spot verificato`))
             .addTo(map);
         if (item.feature) fitFeature(item.feature);
-        else map.flyTo({ center: item.center, zoom: 13, duration: 700 });
+        else map.flyTo({ center: item.center, zoom: 13, duration: prefersReducedMotion.matches ? 0 : 420 });
         setStatus(`Risultato cercato: ${item.label}. Non è uno spot di pesca verificato.`);
     }
 
@@ -1036,7 +1014,7 @@ const DATA_PATH = "data/maps/optimized/";
             ))
             .addTo(map)
             .togglePopup();
-        map.flyTo({ center, zoom: 13, duration: 700 });
+        map.flyTo({ center, zoom: 13, duration: prefersReducedMotion.matches ? 0 : 420 });
         map.once("moveend", () => {
             setStatus(`Mappa centrata su ${label}. La posizione non conferma accesso o pescabilità.`);
         });
@@ -1174,6 +1152,11 @@ const DATA_PATH = "data/maps/optimized/";
             style: mapStyles.positron,
             center: [10.7651, 43.299],
             zoom: 10,
+            antialias: false,
+            fadeDuration: 0,
+            maxTileCacheSize: 120,
+            refreshExpiredTiles: false,
+            crossSourceCollisions: false,
             // Il limite effettivo di zoom-out è dato da maxBounds; questo resta un minimo di sicurezza.
             minZoom: 8,
             maxZoom: 17,
@@ -1368,23 +1351,37 @@ const DATA_PATH = "data/maps/optimized/";
             setStatus("Questo browser non supporta la geolocalizzazione.", true);
             return;
         }
+        if (!window.isSecureContext) {
+            setStatus("La posizione richiede una connessione HTTPS o localhost.", true);
+            return;
+        }
         locationButton.disabled = true;
         setStatus("Richiesta della posizione…");
         navigator.geolocation.getCurrentPosition(
             position => {
                 const center = [position.coords.longitude, position.coords.latitude];
-                if (!isInsideArea(center)) {
-                    setStatus("La tua posizione è fuori dall'area coperta dalla mappa, limitata alla Val di Cecina.", true);
-                    locationButton.disabled = false;
-                    return;
-                }
-                map.flyTo({ center, zoom: 13, duration: 700 });
+                const accuracy = Number.isFinite(position.coords.accuracy)
+                    ? Math.max(1, Math.round(position.coords.accuracy))
+                    : null;
+                const outsideArea = !isInsideArea(center);
+                map.setMaxBounds(outsideArea ? null : areaBounds);
+                map.flyTo({ center, zoom: 15, duration: prefersReducedMotion.matches ? 0 : 420 });
                 if (selectedMarker) selectedMarker.remove();
                 selectedMarker = new maplibregl.Marker({ color: "#287a49" })
                     .setLngLat(center)
                     .setPopup(new maplibregl.Popup({ offset: 24 }).setText("La tua posizione, rilevata su richiesta"))
                     .addTo(map);
-                setStatus("Mappa centrata sulla tua posizione, che potrebbe non essere precisa al 100%. La posizione non viene salvata.");
+                selectedMarker.togglePopup();
+                const precisionText = accuracy
+                    ? ` Precisione indicativa: circa ${accuracy >= 1000
+                        ? `${(accuracy / 1000).toLocaleString("it-IT", { maximumFractionDigits: 1 })} km`
+                        : `${accuracy} m`}.`
+                    : "";
+                setStatus(
+                    outsideArea
+                        ? `Mappa centrata sulla posizione fornita dal browser, fuori dall’area abituale della Val di Cecina.${precisionText}`
+                        : `Mappa centrata sulla posizione fornita dal browser.${precisionText} La posizione non viene salvata.`
+                );
                 locationButton.disabled = false;
             },
             error => {
@@ -1396,7 +1393,7 @@ const DATA_PATH = "data/maps/optimized/";
                 setStatus(message, true);
                 locationButton.disabled = false;
             },
-            { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+            { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
         );
     });
 })();
