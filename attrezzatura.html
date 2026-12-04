@@ -3,26 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Configura canne ed esche artificiali con anteprima 3D personalizzata.">
-    <meta name="robots" content="noindex,follow">
+    <meta name="description" content="Laboratorio PescaLife per configurare canne ed esche artificiali con anteprime 3D personalizzate.">
+    <meta name="robots" content="index,follow">
     <meta name="theme-color" content="#0a1a2f">
-    <title>Configura la tua canna — PescaLife</title>
+    <title>Attrezzatura e configuratore 3D — PescaLife</title>
     <link rel="icon" type="image/svg+xml" href="assets/favicon-pescalife/favicon.svg">
     <link rel="stylesheet" href="css/style.css?v=consent-1">
     <script src="js/site.js?v=consent-1" defer></script>
     <style>
         .rod-page { min-height: 100vh; background: #f2f7f6; overflow-x: hidden; }
-        .rod-header { position: relative; padding: 0.85rem 1rem; }
-        .rod-header-inner { display: flex; width: min(1240px, 100%); align-items: center; justify-content: space-between; gap: 1rem; margin: auto; }
-        .rod-brand { display: inline-flex; align-items: center; gap: 0.7rem; color: #fff; font-weight: 750; text-decoration: none; }
-        .rod-brand img { width: 2.5rem; height: 2.5rem; border-radius: 0.5rem; }
-        .rod-brand small { display: block; color: #b6d6df; font-size: 0.73rem; font-weight: 500; }
-        .rod-main { width: min(1440px, calc(100% - 2rem)); margin: 0 auto; padding: 1rem 0; }
-        .rod-intro { margin-bottom: 0.7rem; }
-        .rod-intro h1 { margin-bottom: 0.25rem; font-size: clamp(1.7rem, 3vw, 2.35rem); letter-spacing: -0.035em; }
-        .rod-intro p:last-child { max-width: 760px; margin: 0; color: #526777; font-size: 0.9rem; }
-        .rod-main-tabs { display: flex; gap: 0.45rem; margin: 0 0 0.75rem; }
-        .rod-main-tabs .rod-option { min-width: 92px; }
+        .rod-header { position: sticky; }
+        .rod-main { width: min(1440px, calc(100% - 2rem)); margin: 0 auto; padding: 1.25rem 0 1.5rem; }
+        .rod-intro {
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+            align-items: center;
+            gap: 2rem;
+            min-height: 270px;
+            margin-bottom: 1.25rem;
+            padding: clamp(1.25rem, 3vw, 2rem);
+            overflow: hidden;
+            color: #eaf6f7;
+            background:
+                radial-gradient(circle at 82% 20%, rgba(122, 215, 223, 0.22), transparent 28%),
+                linear-gradient(135deg, #0a1a2f 0%, #123955 70%, #1d6070 100%);
+            border: 1px solid rgba(122, 215, 223, 0.38);
+            border-radius: 1rem;
+            box-shadow: 0 14px 34px rgba(10, 26, 47, 0.12);
+        }
+        .rod-intro::after {
+            content: "";
+            position: absolute;
+            right: -3.5rem;
+            bottom: -5.5rem;
+            width: 13rem;
+            height: 13rem;
+            border: 1px solid rgba(122, 215, 223, 0.18);
+            border-radius: 50%;
+            box-shadow: 0 0 0 2.5rem rgba(122, 215, 223, 0.035), 0 0 0 5rem rgba(122, 215, 223, 0.025);
+        }
+        .rod-intro-copy { position: relative; z-index: 1; min-width: 0; }
+        .rod-intro-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-bottom: 0.65rem;
+            color: #a9eaf0;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+        }
+        .rod-intro-kicker::before { content: ""; width: 1.8rem; height: 2px; background: #7ad7df; }
+        .rod-intro h1 { margin: 0 0 0.55rem; color: #fff; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.02; letter-spacing: -0.04em; }
+        .rod-intro-copy > p { max-width: 640px; margin: 0; color: #d3e2ea; font-size: clamp(0.9rem, 1.5vw, 1.05rem); }
+        .rod-hero-art { position: relative; z-index: 1; width: 100%; max-height: 220px; overflow: visible; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.22)); }
+        .rod-hero-art .rod-art-line { fill: none; stroke: #b7eef0; stroke-linecap: round; stroke-linejoin: round; }
+        .rod-hero-art .rod-art-accent { fill: none; stroke: #55c5d0; stroke-linecap: round; stroke-linejoin: round; }
+        .rod-hero-art .rod-art-metal { fill: #b8cbd0; stroke: #e4f7f7; stroke-width: 1.5; }
+        .rod-hero-art .rod-art-dark { fill: #0c2030; stroke: #78d5de; stroke-width: 2; }
+        .rod-intro-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.15rem; }
+        .rod-intro-actions .btn-primary { color: #082a36; background: #7ad7df; }
+        .rod-intro-actions .btn-secondary { color: #fff; border-color: rgba(122, 215, 223, 0.7); }
+        .rod-intro-actions .btn:hover { box-shadow: 0 9px 24px rgba(0, 0, 0, 0.24); }
+        .rod-studio { width: 100%; max-width: none; margin: 1rem 0 0; padding: clamp(0.85rem, 2.2vw, 1.6rem); overflow-x: clip; color: #eaf6f7; background: linear-gradient(145deg, #0d2336, #12384d 72%, #0c2938); border: 1px solid #28546a; border-radius: 1.1rem; box-shadow: 0 18px 40px rgba(10, 26, 47, 0.14); }
+        .rod-studio-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; min-width: 0; margin: 0 0 1rem; }
+        .rod-studio-heading .home-section-kicker { margin-bottom: 0.25rem; color: #7ad7df; }
+        .rod-studio-heading h2 { margin: 0; padding: 0; color: #fff; border: 0; font-size: clamp(1.4rem, 2.5vw, 1.95rem); }
+        .rod-studio-heading p { max-width: 510px; margin: 0; color: #c9dce3; font-size: 0.82rem; text-align: right; }
+        .rod-main-tabs { display: flex; gap: 0.55rem; margin: 0 0 0.85rem; }
+        .rod-main-tabs .rod-option {
+            display: grid;
+            grid-template-columns: 2.7rem minmax(0, 1fr);
+            min-width: 0;
+            flex: 1;
+            gap: 0.15rem 0.8rem;
+            align-items: center;
+            padding: 0.8rem 1rem;
+            border-radius: 0.85rem;
+            box-shadow: 0 7px 20px rgba(10, 26, 47, 0.05);
+            text-align: left;
+        }
+        .rod-main-tabs .rod-option svg { grid-row: 1 / 3; width: 2.4rem; height: 2.4rem; padding: 0.45rem; color: #087c91; background: #e4f6f8; border-radius: 0.65rem; }
+        .rod-main-tabs .rod-option strong { font-size: 0.94rem; }
+        .rod-main-tabs .rod-option small { color: #617482; font-size: 0.72rem; font-weight: 500; }
+        .rod-main-tabs .rod-option[aria-selected="true"] { color: #075969; background: #e8f7f8; border-color: #087c91; box-shadow: inset 0 0 0 1px #087c91, 0 10px 25px rgba(10, 26, 47, 0.08); }
+        .rod-main-tabs .rod-option[aria-selected="true"] svg { color: #fff; background: #087c91; }
         .rod-category-nav { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.6rem; }
         .rod-category-chip { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.65rem; color: #173247; font-size: 0.74rem; }
         .rod-category-chip span { padding: 0.25rem 0.45rem; border-radius: 999px; background: #e8f7f8; }
@@ -66,35 +133,53 @@
         .rod-config-summary { display: grid; gap: 0.45rem; margin-top: 0.4rem; padding: 0.75rem; border-radius: 0.65rem; color: #3c5262; background: #f2f7f7; font-size: 0.79rem; }
         .rod-config-summary strong { color: #0a1a2f; }
         .rod-summary-row { display: flex; justify-content: space-between; gap: 1rem; }
-        .rod-preview { position: sticky; top: 0.75rem; display: flex; min-width: 0; height: calc(100vh - 6.5rem); height: calc(100dvh - 6.5rem); min-height: 480px; flex-direction: column; overflow: hidden; color: #e9f4f3; background: radial-gradient(ellipse at 48% 42%, #284c5b 0%, #142f40 60%, #0c2030 100%); }
-        .rod-preview-top { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0.85rem 0.25rem; pointer-events: none; }
+        .rod-preview { position: relative; display: flex; min-width: 0; height: min(70dvh, 680px); min-height: 560px; flex-direction: column; overflow: hidden; color: #e9f4f3; background: radial-gradient(ellipse at 50% 45%, #315e6b 0%, #183b4c 50%, #0c2030 100%); }
+        .rod-preview-top { position: relative; z-index: 1; order: 0; display: flex; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem 0.45rem; pointer-events: none; }
         .rod-preview-kicker { color: #c4d9dd; font-size: 0.9rem; font-weight: 700; }
         .rod-preview-model { margin-top: 0.25rem; color: #fff; font-size: 1.15rem; font-weight: 750; }
         .rod-preview-hint { align-self: start; color: #c4d9dd; font-size: 0.73rem; text-align: right; }
-        .rod-preview canvas { display: block; width: 100%; height: auto; min-height: 0; flex: 1 1 auto; touch-action: none; }
+        .rod-preview canvas {
+            display: block;
+            order: 2;
+            width: 100%;
+            height: auto;
+            min-height: 200px;
+            flex: 1 1 0;
+            touch-action: none;
+            border: 1px solid rgba(8, 124, 145, 0.18);
+            border-radius: 0.75rem;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), 0 10px 24px rgba(10, 26, 47, 0.1);
+            background-color: #f5fdfe;
+            background-image:
+                radial-gradient(ellipse 50% 22% at 50% 76%, transparent 45%, rgba(8, 124, 145, 0.14) 46%, transparent 47%, transparent 72%, rgba(8, 124, 145, 0.1) 73%, transparent 74%),
+                radial-gradient(ellipse 44% 42% at 50% 57%, rgba(255, 255, 255, 0.62), transparent 100%),
+                radial-gradient(ellipse 92% 70% at 50% 100%, rgba(58, 175, 198, 0.28), transparent 100%),
+                linear-gradient(155deg, #d7ecee 0%, #b4dadd 62%, #8cb9be 100%);
+            background-size: auto, auto, auto, auto;
+        }
         .rod-preview canvas { cursor: grab; outline-offset: -4px; }
         .rod-preview canvas.is-dragging { cursor: grabbing; }
-        .rod-preview-tools { display: contents; }
-        .rod-actions-overlay { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; display: flex; align-items: center; gap: 0.55rem; padding: 0.55rem 0.7rem 0.65rem; background: linear-gradient(0deg, rgba(8, 25, 37, 0.94), rgba(8, 25, 37, 0.58)); pointer-events: auto; }
-        .rod-flex-overlay { position: absolute; z-index: 3; top: 42%; right: 0.5rem; display: flex; width: 58px; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0.45rem 0.3rem; border: 1px solid rgba(201, 224, 230, 0.28); border-radius: 0.7rem; background: rgba(8, 25, 37, 0.84); pointer-events: auto; }
+        .rod-preview-tools { order: 3; display: flex; flex-direction: column; gap: 0.5rem; padding: 0.65rem 0.8rem 0.8rem; background: rgba(8, 25, 37, 0.7); }
+        .rod-actions-overlay { position: relative; right: auto; bottom: auto; left: auto; z-index: auto; display: flex; align-items: center; justify-content: space-between; gap: 0.55rem; padding: 0; background: transparent; pointer-events: auto; }
+        .rod-flex-overlay { position: relative; top: auto; right: auto; z-index: auto; display: flex; width: 100%; flex-direction: row; align-items: center; gap: 0.65rem; padding: 0.6rem 0.75rem; border: 1px solid rgba(201, 224, 230, 0.2); border-radius: 0.7rem; background: rgba(255, 255, 255, 0.045); pointer-events: auto; }
         .rod-camera-presets { display: flex; flex-wrap: wrap; gap: 0.45rem; }
         .rod-preview-tools .rod-option { color: #e9f4f3; border-color: #52717c; background: #193744; }
         .rod-preview-tools .rod-option[aria-pressed="true"] { color: #fff; background: #087c91; }
         .rod-preview-tools .btn.btn-secondary { color: #e9f4f3; border-color: #52717c; background: #193744; }
-        .rod-flex-row { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
-        .rod-flex-row input[type="range"] { width: 44px; height: 130px; min-height: 44px; writing-mode: vertical-lr; direction: rtl; accent-color: #54c0c6; }
-        .rod-weight-control { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; color: #e9f4f3; font-size: 0.72rem; font-weight: 700; text-align: center; writing-mode: vertical-rl; }
+        .rod-flex-row { display: flex; min-width: 0; flex: 1; flex-direction: row; align-items: center; gap: 0.65rem; }
+        .rod-flex-row input[type="range"] { width: auto; height: 44px; min-width: 80px; min-height: 44px; flex: 1; accent-color: #54c0c6; }
+        .rod-weight-control { display: flex; min-width: 8.5rem; flex-direction: row; align-items: center; gap: 0.4rem; color: #e9f4f3; font-size: 0.76rem; font-weight: 700; white-space: nowrap; }
         .rod-weight-control output { color: #a9eaf0; }
-        .rod-flex-state { margin: 0; color: #c4d9dd; font-size: 0.66rem; text-align: center; }
-        .rod-flex-overlay #fish-weight-reset { width: 44px; min-width: 44px; min-height: 44px; padding: 0.2rem; font-size: 0.62rem; }
+        .rod-flex-state { margin: 0; color: #c4d9dd; font-size: 0.7rem; text-align: right; }
+        .rod-flex-overlay #fish-weight-reset { min-width: 72px; min-height: 40px; padding: 0.35rem 0.55rem; font-size: 0.7rem; }
         .rod-save-image { justify-self: start; min-height: 44px; }
         label.rod-option { display: inline-flex; min-height: 44px; align-items: center; }
-        .rod-preview-error { display: grid; min-height: 480px; place-content: center; padding: 2rem; color: #fff; text-align: center; }
+        .rod-preview-error { position: absolute; z-index: 4; inset: 5rem 1rem 1rem; display: grid; place-content: center; padding: 2rem; color: #fff; background: rgba(8, 25, 37, 0.88); border: 1px solid rgba(201, 224, 230, 0.2); border-radius: 0.8rem; text-align: center; }
         .rod-preview-error[hidden] { display: none; }
-        .rod-preview > .rod-specs { position: absolute; z-index: 2; top: 3.5rem; right: 0.65rem; left: 0.65rem; display: block; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; pointer-events: none; }
+        .rod-preview > .rod-specs { position: relative; top: auto; right: auto; left: auto; order: 1; display: block; flex: 0 0 auto; margin: 0 0.9rem; padding: 0.55rem 0.65rem; border: 1px solid rgba(201, 224, 230, 0.18); border-radius: 0.7rem; background: rgba(8, 25, 37, 0.38); box-shadow: none; pointer-events: none; }
         .rod-preview > .rod-specs .rod-specs-header { display: none; }
-        .rod-preview > .rod-specs .rod-spec-grid { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; }
-        .rod-preview > .rod-specs .rod-spec { padding: 0.3rem 0.45rem; border: 1px solid rgba(201, 224, 230, 0.25); border-radius: 999px; background: rgba(8, 25, 37, 0.74); }
+        .rod-preview > .rod-specs .rod-spec-grid { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; }
+        .rod-preview > .rod-specs .rod-spec { padding: 0.3rem 0.5rem; border: 1px solid rgba(201, 224, 230, 0.18); border-radius: 999px; background: rgba(8, 25, 37, 0.6); }
         .rod-preview > .rod-specs .rod-spec dt { display: inline; color: #b6d6df; font-size: 0.64rem; }
         .rod-preview > .rod-specs .rod-spec dd { display: inline; margin: 0 0 0 0.2rem; color: #fff; font-size: 0.69rem; }
         #rod-preview > .rod-specs .rod-spec:nth-child(n + 7) { display: none; }
@@ -127,7 +212,7 @@
         .rod-reel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 0.7rem; }
         .rod-range-note { color: #617482; font-size: 0.7rem; }
         .rod-spec-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .rod-section-intro { margin: clamp(3rem, 7vw, 5rem) 0 1.2rem; }
+        .rod-section-intro { display: none; }
         .rod-section-intro h2 { margin: 0 0 0.5rem; color: #173247; font-size: clamp(1.5rem, 3vw, 2rem); }
         .rod-section-intro p { max-width: 760px; margin: 0; color: #526777; }
         .lure-configurator > .rod-panel, .lure-configurator > .rod-specs { grid-column: 1; }
@@ -141,18 +226,53 @@
             .rod-flex-row input[type="range"] { flex-basis: 100%; }
         }
         .rod-note { margin-top: 1rem; padding: 0.85rem 1rem; border-left: 4px solid #3aafc6; border-radius: 0 0.55rem 0.55rem 0; color: #40586a; background: #e4f2f2; font-size: 0.83rem; }
+        .equipment-guide {
+            width: 100%;
+            max-width: none;
+            margin: clamp(3rem, 6vw, 5rem) calc(50% - 50vw) 0;
+            padding: clamp(2.5rem, 6vw, 4.5rem) max(1rem, calc((100vw - 1200px) / 2));
+            color: #fff;
+            background:
+                linear-gradient(rgba(10, 26, 47, 0.97), rgba(10, 26, 47, 0.97)),
+                radial-gradient(circle at 20% 20%, #3aafc6, transparent 40%);
+        }
+        .equipment-guide-header { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 2rem; align-items: end; margin-bottom: 1.7rem; }
+        .equipment-guide .home-section-kicker { color: #7ad7df; }
+        .equipment-guide h2 { margin: 0; padding: 0; color: #fff; border: 0; font-size: clamp(1.7rem, 3.5vw, 2.6rem); }
+        .equipment-guide-header > p { max-width: 600px; margin: 0; color: #c9dce3; }
+        .equipment-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+        .equipment-guide-card { position: relative; min-height: 210px; padding: 1.4rem; overflow: hidden; border: 1px solid rgba(122, 215, 223, 0.3); border-radius: 0.9rem; background: rgba(255, 255, 255, 0.055); }
+        .equipment-guide-card::after { content: attr(data-step); position: absolute; right: 0.7rem; bottom: -1.2rem; color: rgba(122, 215, 223, 0.08); font-size: 6rem; font-weight: 900; line-height: 1; }
+        .equipment-guide-card span { display: inline-flex; margin-bottom: 1rem; padding: 0.25rem 0.55rem; color: #a9eaf0; border: 1px solid rgba(169, 234, 240, 0.3); border-radius: 999px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+        .equipment-guide-card h3 { position: relative; z-index: 1; color: #fff; font-size: 1.05rem; }
+        .equipment-guide-card p { position: relative; z-index: 1; color: #d3e2ea; font-size: 0.82rem; }
+        .equipment-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; width: 100%; max-width: none; margin: 0 calc(50% - 50vw); padding: 1rem max(1rem, calc((100vw - 1200px) / 2)) 2.5rem; background: #0a1a2f; }
+        .equipment-rules a { display: flex; min-height: 64px; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; color: #eaf6f7; border: 1px solid rgba(122, 215, 223, 0.28); border-radius: 0.75rem; text-decoration: none; }
+        .equipment-rules a::after { content: "→"; color: #7ad7df; font-size: 1.2rem; }
+        .equipment-rules a:hover { background: rgba(122, 215, 223, 0.08); border-color: #7ad7df; }
         @media (max-width: 860px) {
             .rod-main { width: min(100% - 1.5rem, 1240px); }
+            .rod-intro { grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr); gap: 1rem; }
+            .rod-studio-heading { align-items: flex-start; }
+            .rod-studio-heading p { max-width: 390px; }
             .rod-configurator, .lure-configurator { grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr); }
             .rod-spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .rod-preview, .rod-preview-error { min-height: 480px; }
+            .rod-preview { height: min(66dvh, 640px); min-height: 520px; }
         }
         @media (max-width: 680px) {
-            .rod-header { padding-inline: 0.75rem; }
             .rod-main { display: flex; width: min(100% - 1rem, 1240px); min-height: calc(100vh - 4.5rem); min-height: calc(100dvh - 4.5rem); flex-direction: column; overflow: visible; padding-top: 0.35rem; padding-bottom: 0.75rem; }
-            .rod-intro { flex: 0 0 auto; margin-bottom: 0.3rem; }
-            .rod-intro p:last-child { font-size: 0.78rem; line-height: 1.35; }
-            .rod-main-tabs { flex: 0 0 auto; margin-bottom: 0.3rem; }
+            .rod-intro { grid-template-columns: minmax(0, 1fr); flex: 0 0 auto; min-height: 0; margin-bottom: 0.6rem; padding: 1rem; }
+            .rod-intro h1 { font-size: 1.75rem; }
+            .rod-intro-copy > p { font-size: 0.82rem; line-height: 1.45; }
+            .rod-hero-art { display: none; }
+            .rod-intro-actions .btn { flex: 1; }
+            .rod-studio { margin-top: 0.5rem; padding: 0.65rem; border-radius: 0.9rem; }
+            .rod-studio-heading { display: block; margin: 0 0 0.7rem; }
+            .rod-studio-heading p { margin-top: 0.35rem; text-align: left; }
+            .rod-main-tabs { flex: 0 0 auto; margin-bottom: 0.55rem; }
+            .rod-main-tabs .rod-option { grid-template-columns: 2rem minmax(0, 1fr); gap: 0.1rem 0.45rem; padding: 0.65rem; }
+            .rod-main-tabs .rod-option svg { width: 1.9rem; height: 1.9rem; }
+            .rod-main-tabs .rod-option small { font-size: 0.64rem; }
             .rod-configurator, .lure-configurator { position: relative; display: flex; min-height: 0; flex: 0 0 auto; flex-direction: column; gap: 0.65rem; overflow: visible; }
             .rod-preview { position: relative; top: auto; z-index: 1; order: 0; width: 100%; height: auto; min-height: 0; max-height: none; flex: 0 0 auto; }
             .rod-preview canvas { height: clamp(135px, 18dvh, 165px); min-height: 0; flex: 0 0 auto; }
@@ -183,12 +303,209 @@
             .rod-options > .rod-option { flex: 0 0 auto; scroll-snap-align: start; }
             .rod-reel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .rod-summary-details { margin-top: 0.2rem; }
-            .rod-section-intro { display: none; }
             .rod-note { font-size: 0.72rem; }
+            .equipment-guide { margin-top: 2rem; padding-top: 2rem; }
+            .equipment-guide-header { grid-template-columns: 1fr; gap: 0.65rem; }
+            .equipment-guide-grid, .equipment-rules { grid-template-columns: 1fr; }
+            .equipment-guide-card { min-height: 0; }
             .rod-preview-error { min-height: 0; }
         }
         @media (prefers-reduced-motion: reduce) {
             .rod-page *, .rod-page *::before, .rod-page *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+        }
+
+        /* A cohesive blue workbench for the configurator and its controls. */
+        .rod-page {
+            color: #eaf6f7;
+            background-color: #0a1a2f;
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(35, 91, 116, 0.46), transparent 58%),
+                linear-gradient(rgba(122, 215, 223, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(122, 215, 223, 0.025) 1px, transparent 1px);
+            background-size: auto, 36px 36px, 36px 36px;
+        }
+        .rod-main { padding-top: 1.5rem; }
+        .rod-intro {
+            min-height: 250px;
+            border-color: rgba(122, 215, 223, 0.42);
+            box-shadow: 0 18px 48px rgba(2, 12, 24, 0.24);
+        }
+        .rod-studio {
+            position: relative;
+            padding: clamp(1rem, 2.4vw, 1.8rem);
+            border-color: rgba(122, 215, 223, 0.3);
+            background:
+                linear-gradient(145deg, rgba(19, 54, 76, 0.96), rgba(8, 28, 46, 0.98)),
+                #0c2030;
+            box-shadow: 0 22px 54px rgba(2, 12, 24, 0.28);
+        }
+        .rod-studio::before {
+            position: absolute;
+            top: 0;
+            right: 1.5rem;
+            left: 1.5rem;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #7ad7df 18%, #3aafc6 82%, transparent);
+            content: "";
+            opacity: 0.8;
+        }
+        .rod-studio-heading { margin-bottom: 1.2rem; }
+        .rod-studio-heading .home-section-kicker { letter-spacing: 0.1em; text-transform: uppercase; }
+        .rod-studio-heading p { color: #b7ced8; line-height: 1.55; }
+        .rod-main-tabs { gap: 0.7rem; }
+        .rod-main-tabs .rod-option {
+            position: relative;
+            min-height: 76px;
+            border: 1px solid #31546a;
+            color: #eaf6f7;
+            background: linear-gradient(145deg, #16384f, #102b40);
+            box-shadow: inset 0 1px rgba(255,255,255,0.04), 0 8px 18px rgba(2,12,24,0.18);
+        }
+        .rod-main-tabs .rod-option:hover { border-color: #66bdc9; background: #193e55; }
+        .rod-main-tabs .rod-option svg { color: #a9eaf0; background: #0b263a; }
+        .rod-main-tabs .rod-option small { color: #b7ced8; }
+        .rod-main-tabs .rod-option[aria-selected="true"] {
+            color: #fff;
+            border-color: #7ad7df;
+            background: linear-gradient(145deg, #1a5268, #123a50);
+            box-shadow: inset 0 0 0 1px rgba(122,215,223,.2), 0 10px 24px rgba(2,12,24,.24);
+        }
+        .rod-main-tabs .rod-option[aria-selected="true"]::after {
+            position: absolute;
+            right: 1rem;
+            bottom: 0;
+            left: 1rem;
+            height: 3px;
+            border-radius: 3px 3px 0 0;
+            background: #7ad7df;
+            content: "";
+        }
+        .rod-main-tabs .rod-option[aria-selected="true"] svg { color: #092538; background: #7ad7df; }
+        .rod-configurator, .lure-configurator { gap: 0.85rem; }
+        .rod-configurator > .rod-panel, .lure-configurator > .rod-panel {
+            padding: clamp(0.9rem, 1.8vw, 1.2rem);
+            border-color: #31536a;
+            color: #eaf6f7;
+            background:
+                linear-gradient(135deg, rgba(122,215,223,.035), transparent 50%),
+                #102b40;
+            box-shadow: inset 0 1px rgba(255,255,255,.045), 0 14px 30px rgba(2,12,24,.24);
+        }
+        .rod-panel { scrollbar-color: #39738a #102b40; }
+        .rod-panel-heading, .rod-choice-group legend, .rod-field label, .rod-field legend,
+        .rod-panel > h2, .rod-panel > h3 { color: #eaf6f7; }
+        .rod-field small, .rod-range-note { color: #a9c2ce; }
+        .rod-field select, .rod-field input[type="text"], .rod-field input[type="number"] {
+            border-color: #45677b;
+            color: #f3fbfc;
+            background-color: #0a1e31;
+        }
+        .rod-field select:focus, .rod-field input:focus { border-color: #7ad7df; outline-color: rgba(122,215,223,.35); }
+        .rod-field select option { color: #f3fbfc; background: #0a1e31; }
+        .rod-field input::placeholder { color: #8ca9b7; }
+        .rod-length-row input { accent-color: #7ad7df; }
+        .rod-length-value { color: #eaf6f7; background: #16465c; }
+        .rod-model {
+            border-color: #31546a;
+            color: #eaf6f7;
+            background: linear-gradient(145deg, #15364d, #102b40);
+        }
+        .rod-model:hover { border-color: #67c3ce; background: #19415a; }
+        .rod-model[aria-pressed="true"] {
+            border-color: #7ad7df;
+            background: linear-gradient(145deg, #1a5268, #12394f);
+            box-shadow: inset 3px 0 #7ad7df, inset 0 0 0 1px rgba(122,215,223,.16);
+        }
+        .rod-model span, .rod-model-tag { color: #b7ced8 !important; }
+        .rod-option {
+            border-color: #45677b;
+            color: #dcebf0;
+            background: #122f45;
+        }
+        .rod-option:hover { border-color: #7ad7df; background: #19445a; }
+        .rod-option[aria-pressed="true"] {
+            border-color: #7ad7df;
+            color: #fff;
+            background: #14516a;
+            box-shadow: inset 0 0 0 1px rgba(122,215,223,.2);
+        }
+        .rod-option input { accent-color: #7ad7df; }
+        .rod-swatch, .lure-swatch span { border-color: #92acb8; box-shadow: 0 0 0 2px rgba(8,26,47,.65); }
+        .rod-category-nav .rod-option { color: #bdd2db; background: #0c2337; }
+        .rod-category-nav .rod-option[aria-selected="true"] { color: #fff; background: #14516a; }
+        .rod-category-chip { color: #eaf6f7; }
+        .rod-category-chip span {
+            border: 1px solid rgba(122,215,223,.22);
+            color: #d5e9ef;
+            background: rgba(10,30,49,.7);
+        }
+        .rod-divider { background: #315168; }
+        .rod-config-summary {
+            padding: 0.85rem;
+            border: 1px solid rgba(122,215,223,.2);
+            color: #c3d8e0;
+            background: linear-gradient(145deg, #0b2337, #10283b);
+        }
+        .rod-config-summary strong, .rod-summary-row span:last-child { color: #f1f8fa; }
+        .rod-preview {
+            border-color: #3b6277;
+            background:
+                radial-gradient(ellipse at 50% 38%, rgba(88,158,177,.2), transparent 54%),
+                linear-gradient(rgba(122,215,223,.045) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(122,215,223,.045) 1px, transparent 1px),
+                linear-gradient(150deg, #14354b, #0a1c30 74%);
+            background-size: auto, 30px 30px, 30px 30px, auto;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.025), 0 16px 34px rgba(2,12,24,.3);
+        }
+        .rod-preview canvas {
+            border-color: rgba(122,215,223,.22);
+            border-radius: 0.6rem;
+            background: transparent;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,.025);
+        }
+        .rod-preview-hint { color: #a9c2ce; }
+        .rod-preview-tools { background: rgba(5,19,32,.72); }
+        .rod-preview-tools .rod-option, .rod-preview-tools .btn.btn-secondary {
+            border-color: #3e6479;
+            color: #dcebf0;
+            background: #102b40;
+        }
+        .rod-preview-tools .rod-option[aria-pressed="true"] { border-color: #7ad7df; color: #fff; background: #126078; }
+        .rod-flex-overlay { border-color: rgba(122,215,223,.2); background: rgba(13,40,58,.68); }
+        .rod-specs, .rod-configurator > .rod-specs, .lure-configurator > .rod-specs {
+            border-color: #31536a;
+            color: #eaf6f7;
+            background: linear-gradient(145deg, #102b40, #0d2438);
+            box-shadow: 0 12px 26px rgba(2,12,24,.2);
+        }
+        .rod-specs h2, .rod-spec dd { color: #f1f8fa; }
+        .rod-specs-header span, .rod-spec dt { color: #a9c2ce; }
+        .rod-spec { border: 1px solid rgba(122,215,223,.12); background: #0c2337; }
+        .rod-summary-details > summary { color: #eaf6f7; }
+        .rod-summary-details > summary span { color: #b7ced8; }
+        .rod-summary-details > summary::before { color: #7ad7df; }
+        .rod-note { border-left-color: #7ad7df; color: #d6e8ed; background: #12354b; }
+        .equipment-guide { border-top: 1px solid rgba(122,215,223,.18); }
+        .equipment-guide-card { background: linear-gradient(145deg, rgba(31,75,96,.62), rgba(13,37,57,.76)); }
+        .rod-option:focus-visible, .rod-main-tabs [role="tab"]:focus-visible,
+        .rod-category-nav [role="tab"]:focus-visible, .rod-preview-tools :focus-visible {
+            outline-color: #7ad7df;
+        }
+        @media (max-width: 860px) {
+            .rod-configurator, .lure-configurator { grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.08fr); }
+        }
+        @media (max-width: 680px) {
+            .rod-main { padding-top: 0.75rem; }
+            .rod-intro { margin-bottom: 0.75rem; }
+            .rod-studio { padding: 0.8rem; }
+            .rod-main-tabs .rod-option { min-height: 68px; }
+            .rod-configurator > .rod-panel, .lure-configurator > .rod-panel { padding: 0.8rem; }
+            .rod-preview { border-radius: 0.8rem; }
+            .rod-preview canvas {
+                background-color: transparent;
+                background-image: none;
+                box-shadow: none;
+            }
         }
     </style>
 </head>
@@ -224,11 +541,14 @@
         </div>
     </div>
     <header class="rod-header">
-        <div class="rod-header-inner">
-            <a class="rod-brand" href="index.html">
-                <img src="assets/favicon-pescalife/favicon-96x96.png" width="40" height="40" alt="">
-                <span>PescaLife<small>Laboratorio di idee</small></span>
-            </a>
+        <div class="content">
+            <div class="logo-group">
+                <img class="site-logo" src="assets/favicon-pescalife/favicon-96x96.png" width="44" height="44" alt="">
+                <div>
+                    <h1>PescaLife - Val di Cecina</h1>
+                    <p>La tua guida alla pesca sportiva in Toscana</p>
+                </div>
+            </div>
             <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Apri il menu di navigazione" aria-expanded="false" aria-controls="site-menu">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
                     <path d="M4 6h16M4 12h16M4 18h16"></path>
@@ -260,13 +580,51 @@
 
     <main class="rod-main">
         <div class="rod-intro">
-            <h1>Progetta la tua canna.</h1>
-            <p>Personalizza canne ed esche e guarda il progetto nell’anteprima 3D. Misure e componenti sono indicativi.</p>
+            <div class="rod-intro-copy">
+                <span class="rod-intro-kicker">Laboratorio attrezzatura</span>
+                <h1>Dalla tua idea alla tua attrezzatura.</h1>
+                <p>Configura canne ed esche artificiali, scegli componenti e finiture e osserva ogni scelta nel modello 3D.</p>
+                <div class="rod-intro-actions">
+                    <a class="btn btn-primary" href="#configuratore">Configura ora</a>
+                    <a class="btn btn-secondary" href="#come-scegliere">Come orientarsi</a>
+                </div>
+            </div>
+            <svg class="rod-hero-art" viewBox="0 0 520 230" role="img" aria-label="Illustrazione stilizzata di una canna da pesca e un'esca">
+                <path d="M22 179c105-3 190-25 279-67 65-31 117-65 182-91" class="rod-art-line" stroke-width="4"/>
+                <path d="M22 179c105-3 190-25 279-67 65-31 117-65 182-91" class="rod-art-accent" stroke-width="1.2" stroke-dasharray="4 7"/>
+                <path d="M20 178 107 164" class="rod-art-line" stroke-width="11"/>
+                <path d="m23 172 28-5m-22 12 28-5m-21 11 28-5" class="rod-art-accent" stroke-width="2"/>
+                <path d="M104 162c14-4 23-3 29 5l-3 17c-9 5-18 4-28-1Z" class="rod-art-dark"/>
+                <path d="m117 168 20-5 5 17-17 8-8-4Z" class="rod-art-metal"/>
+                <circle cx="132" cy="188" r="13" class="rod-art-dark"/>
+                <circle cx="132" cy="188" r="5" class="rod-art-metal"/>
+                <path d="m142 172 37-8m-31 21 29-8" class="rod-art-line" stroke-width="3"/>
+                <path d="M184 164c77-21 143-49 215-85" class="rod-art-line" stroke-width="1.4"/>
+                <path d="M402 76c8 17 10 31 5 44m-5-44c-6 13-7 22-4 29" class="rod-art-accent" stroke-width="2"/>
+                <path d="M401 102c-12 5-17 14-13 25 8-2 14-9 13-25Zm3 1c12 5 17 14 13 25-8-2-14-9-13-25Z" class="rod-art-metal"/>
+                <path d="M401 127c-6 8-6 15 0 21 6-6 6-13 0-21Zm0 21c-8 9-10 15-6 20m6-20c8 9 10 15 6 20" class="rod-art-accent" stroke-width="2"/>
+                <circle cx="476" cy="26" r="3" fill="#7ad7df"/>
+                <circle cx="429" cy="58" r="2" fill="#7ad7df" opacity=".65"/>
+            </svg>
         </div>
 
+        <section class="rod-studio" id="configuratore" aria-labelledby="studio-title">
+        <div class="rod-studio-heading">
+            <div>
+                <p class="home-section-kicker">Banco di lavoro · Officina 3D</p>
+                <h2 id="studio-title">Progetta, prova, regola.</h2>
+            </div>
+            <p>Parti da una canna o da un’esca, regola i componenti e verifica subito il modello 3D. Ruotalo, confronta i dettagli e salva la configurazione.</p>
+        </div>
         <div class="rod-main-tabs" role="tablist" aria-label="Tipo di configuratore">
-            <button class="rod-option" id="rod-main-tab" type="button" role="tab" aria-selected="true" aria-controls="rod-configurator" tabindex="0" data-main-tab="rod">Canna</button>
-            <button class="rod-option" id="lure-main-tab" type="button" role="tab" aria-selected="false" aria-controls="lure-configurator" tabindex="-1" data-main-tab="lure">Esca</button>
+            <button class="rod-option" id="rod-main-tab" type="button" role="tab" aria-selected="true" aria-controls="rod-configurator" tabindex="0" data-main-tab="rod">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4 21 20M5 6l5-3 3 3-3 5M14 13l-3 3 3 3 5-3"></path><path d="M8 16 4 20"></path></svg>
+                <strong>Canna</strong><small>Spinning, casting e fondo</small>
+            </button>
+            <button class="rod-option" id="lure-main-tab" type="button" role="tab" aria-selected="false" aria-controls="lure-configurator" tabindex="-1" data-main-tab="lure">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12c4-5 8-6 12-3l4 3-4 3c-4 3-8 2-12-3Z"></path><circle cx="15" cy="11.5" r=".8" fill="currentColor" stroke="none"></circle><path d="M4 12 2 9M4 12l-2 3"></path></svg>
+                <strong>Esca artificiale</strong><small>Forma, colore e armatura</small>
+            </button>
         </div>
 
         <div class="rod-configurator" id="rod-configurator" role="tabpanel" aria-labelledby="rod-main-tab">
@@ -634,7 +992,41 @@
             </section>
         </div>
 
+        </section>
+
         <p class="rod-note"><strong>Concept PescaLife.</strong> Nomi, misure e componenti sono inventati e indicativi: ispirati alle categorie comuni di attrezzatura, non a uno specifico prodotto commerciale. L’anteprima è schematica e non è un preventivo, una scheda di produzione o un consiglio d’acquisto.</p>
+
+        <section class="equipment-guide" id="come-scegliere" aria-labelledby="equipment-guide-title">
+            <div class="equipment-guide-header">
+                <div>
+                    <p class="home-section-kicker">Prima di scegliere</p>
+                    <h2 id="equipment-guide-title">L'attrezzatura va letta come un insieme.</h2>
+                </div>
+                <p>Lunghezza, azione, potenza, mulinello, filo ed esca non sono dettagli isolati. Per questo il configuratore li presenta insieme, così puoi notare subito se una scelta è coerente con il tipo di pesca desiderato.</p>
+            </div>
+            <div class="equipment-guide-grid">
+                <article class="equipment-guide-card" data-step="1">
+                    <span>Ambiente</span>
+                    <h3>Da dove lancerai?</h3>
+                    <p>Riva accessibile, scogli, spiaggia, fiume stretto o lago cambiano spazio di lancio, ingombro e comfort d'uso.</p>
+                </article>
+                <article class="equipment-guide-card" data-step="2">
+                    <span>Capacità</span>
+                    <h3>Cosa vuoi gestire?</h3>
+                    <p>Peso dell'esca, distanza, precisione e forza richiesta devono restare compatibili con le caratteristiche della canna.</p>
+                </article>
+                <article class="equipment-guide-card" data-step="3">
+                    <span>Sensibilità</span>
+                    <h3>Come vuoi avvertire l'azione?</h3>
+                    <p>L'azione descrive la risposta del fusto; la potenza indica la riserva. Insieme definiscono controllo e comfort.</p>
+                </article>
+            </div>
+        </section>
+        <nav class="equipment-rules" aria-label="Approfondimenti collegati">
+            <a href="tecniche.html">Consulta le tecniche di pesca</a>
+            <a href="luoghi.html">Ritorna ai luoghi del territorio</a>
+            <a href="normativa.html">Verifica regole e limitazioni</a>
+        </nav>
     </main>
 
     <footer class="site-footer">
@@ -1383,10 +1775,10 @@
             targetRenderer.setSize(width, height, false);
             if (isRod) {
                 drawRod();
-                targetOrbit?.setFitScale((1.15 + (Number(lengthInput.value) / 240 - 1) * 0.52) * Math.max(1, 1.15 / targetCamera.aspect));
+                targetOrbit?.setFitScale((1.15 + (Number(lengthInput.value) / 240 - 1) * 0.52) * Math.min(1, 0.95 / targetCamera.aspect));
             } else {
                 drawLure();
-                targetOrbit?.setFitScale(Math.max(0.7, Number(lureLengthInput.value) / 9) * Math.max(1, 1.1 / targetCamera.aspect));
+                targetOrbit?.setFitScale(0.72 * Math.max(0.7, Number(lureLengthInput.value) / 9) * Math.max(1, 0.9 / targetCamera.aspect));
             }
         }
 
@@ -1486,26 +1878,64 @@
             label.width = 512;
             label.height = 96;
             const context = label.getContext("2d");
-            context.fillStyle = "#10252d";
-            context.fillRect(0, 0, label.width, label.height);
-            context.strokeStyle = "#85d4d2";
-            context.lineWidth = 5;
-            context.strokeRect(3, 3, label.width - 6, label.height - 6);
-            let fontSize = 42;
+            let fontSize = 44;
             context.font = `700 ${fontSize}px system-ui, sans-serif`;
             while (context.measureText(text).width > 460 && fontSize > 18) {
                 fontSize -= 2;
                 context.font = `700 ${fontSize}px system-ui, sans-serif`;
             }
-            context.fillStyle = "#f4ffff";
             context.textAlign = "center";
             context.textBaseline = "middle";
+            context.lineJoin = "round";
+            context.lineWidth = 5;
+            context.strokeStyle = "rgba(10,26,47,.85)";
+            context.strokeText(text, label.width / 2, label.height / 2, 460);
+            context.fillStyle = "#f4ffff";
             context.fillText(text, label.width / 2, label.height / 2, 460);
             const texture = new three.CanvasTexture(label);
             texture.colorSpace = three.SRGBColorSpace;
-            const labelMaterial = new three.MeshBasicMaterial({ map: texture, side: three.DoubleSide, toneMapped: false });
+            const labelMaterial = new three.MeshBasicMaterial({
+                map: texture,
+                transparent: true,
+                depthWrite: false,
+                side: three.DoubleSide,
+                toneMapped: false
+            });
             collection.push(labelMaterial);
             return labelMaterial;
+        }
+
+        function lureMarkMaterial(text) {
+            const label = document.createElement("canvas");
+            label.width = 512;
+            label.height = 96;
+            const context = label.getContext("2d");
+            let fontSize = 58;
+            context.textAlign = "center";
+            context.textBaseline = "middle";
+            context.font = `700 ${fontSize}px system-ui, sans-serif`;
+            while (context.measureText(text).width > 460 && fontSize > 18) {
+                fontSize -= 2;
+                context.font = `700 ${fontSize}px system-ui, sans-serif`;
+            }
+            context.lineJoin = "round";
+            context.lineWidth = 4;
+            context.strokeStyle = "rgba(245,253,254,.8)";
+            context.strokeText(text, label.width / 2, label.height / 2, 460);
+            context.fillStyle = "#0a1a2f";
+            context.fillText(text, label.width / 2, label.height / 2, 460);
+            const texture = new three.CanvasTexture(label);
+            texture.colorSpace = three.SRGBColorSpace;
+            const mark = new three.MeshBasicMaterial({
+                map: texture,
+                transparent: true,
+                depthWrite: false,
+                depthTest: false,
+                side: three.FrontSide,
+                toneMapped: false
+            });
+            lureMaterials.push(mark);
+            return mark;
         }
 
         function orbitControls(targetCanvas, orbitCamera, targetPoint, render, startingDistance, minimumZoom, maximumZoom) {
@@ -1635,7 +2065,7 @@
             return { setFitScale, update: updateCamera, goTo };
         }
 
-        function addCylinder(parent, radiusTop, radiusBottom, length, colorMaterial, x, y, z, radialSegments = 16) {
+        function addCylinder(parent, radiusTop, radiusBottom, length, colorMaterial, x, y, z, radialSegments = 32) {
             const mesh = new three.Mesh(new three.CylinderGeometry(radiusTop, radiusBottom, length, radialSegments), colorMaterial);
             mesh.rotation.z = Math.PI / 2;
             mesh.position.set(x, y, z);
@@ -1643,41 +2073,64 @@
             return mesh;
         }
 
-        function addGuide(parent, x, radius, metalMaterial, insertMaterial, side, y, angle) {
-            const loop = new three.Mesh(new three.TorusGeometry(radius, 0.016, 7, 24), metalMaterial);
-            loop.rotation.y = Math.PI / 2;
-            loop.rotation.z = angle;
-            loop.position.set(x, y + side * radius * 0.72, 0);
-            parent.add(loop);
-            const insert = new three.Mesh(new three.TorusGeometry(radius * 0.88, 0.009, 6, 24), insertMaterial);
-            insert.rotation.y = Math.PI / 2;
-            insert.rotation.z = angle;
-            insert.position.copy(loop.position);
-            parent.add(insert);
-            const foot = new three.Mesh(new three.CylinderGeometry(0.012, 0.019, radius * 0.76, 6), metalMaterial);
-            foot.rotation.z = angle + side * 0.55;
-            foot.position.set(x - 0.025, y + side * radius * 0.3, 0);
-            parent.add(foot);
+        function makeLatheAlongX(profile, radialSegments = 48) {
+            const geometry = new three.LatheGeometry(
+                profile.map(([x, radius]) => new three.Vector2(radius, x)),
+                radialSegments
+            );
+            geometry.rotateZ(-Math.PI / 2);
+            return geometry;
         }
 
-        // Integrate an action-dependent deflection profile into sampled points for the blank and guides.
-        function makeTaperedBlank(length, thickness, tipAngle, action) {
-            const samples = 32;
-            const exponent = { Moderate: 2, "Moderate-fast": 2.8, Fast: 4, "Extra-fast": 5.2 }[action] || 3;
-            const curvePoints = Array.from({ length: samples + 1 }, (_, index) => {
-                const t = index / samples;
-                const bend = Math.pow(t, exponent) * Math.sin(tipAngle * Math.PI / 180) * length * 0.48;
-                return new three.Vector3(t * length, 0.07 - bend, 0);
-            });
-            const curve = new three.CatmullRomCurve3(curvePoints);
+        function addAxialPart(parent, startX, length, profile, partMaterial) {
+            const geometry = makeLatheAlongX(profile.map(([t, radius]) => [t * length, radius]));
+            const part = new three.Mesh(geometry, partMaterial);
+            part.position.x = startX;
+            parent.add(part);
+            return part;
+        }
+
+        function addAxialRing(parent, x, y, z, radius, thickness, ringMaterial) {
+            const ring = new three.Mesh(new three.TorusGeometry(radius, thickness, 8, 32), ringMaterial);
+            ring.rotation.y = Math.PI / 2;
+            ring.position.set(x, y, z);
+            parent.add(ring);
+            return ring;
+        }
+
+        function addGuide(parent, x, radius, metalMaterial, insertMaterial, side, y, angle) {
+            const centerY = y + side * radius * 0.72;
+            const loop = new three.Mesh(new three.TorusGeometry(radius, 0.012, 8, 36), metalMaterial);
+            loop.rotation.y = Math.PI / 2;
+            loop.rotation.z = angle;
+            loop.scale.y = 0.88;
+            loop.position.set(x, centerY, 0);
+            parent.add(loop);
+            const insert = new three.Mesh(new three.TorusGeometry(radius * 0.87, 0.007, 8, 36), insertMaterial);
+            insert.rotation.y = Math.PI / 2;
+            insert.rotation.z = angle;
+            insert.scale.y = 0.88;
+            insert.position.copy(loop.position);
+            parent.add(insert);
+            for (const footSide of [-1, 1]) {
+                const footX = x + footSide * radius * 0.52;
+                const footCurve = new three.CatmullRomCurve3([
+                    new three.Vector3(x + footSide * radius * 0.22, y + side * 0.012, 0),
+                    new three.Vector3(footX, y + side * radius * 0.12, 0.008),
+                    new three.Vector3(x + footSide * radius * 0.28, centerY - side * radius * 0.68, 0)
+                ]);
+                parent.add(new three.Mesh(new three.TubeGeometry(footCurve, 12, 0.008, 6, false), metalMaterial));
+            }
+        }
+
+        function makeVariableTube(curve, radiusAt, samples = 64, radialSegments = 16) {
             const frames = curve.computeFrenetFrames(samples, false);
             const positions = [];
             const indices = [];
-            const radialSegments = 10;
             for (let ring = 0; ring <= samples; ring++) {
                 const t = ring / samples;
                 const center = curve.getPointAt(t);
-                const radius = (0.008 + 0.056 * Math.pow(1 - t, 1.28)) * thickness;
+                const radius = radiusAt(t);
                 for (let side = 0; side <= radialSegments; side++) {
                     const angle = side / radialSegments * Math.PI * 2;
                     const normal = frames.normals[ring].clone().multiplyScalar(Math.cos(angle));
@@ -1698,6 +2151,19 @@
             geometry.setAttribute("position", new three.Float32BufferAttribute(positions, 3));
             geometry.setIndex(indices);
             geometry.computeVertexNormals();
+            return geometry;
+        }
+
+        // Integrate the action-dependent deflection profile into the continuous blank and guides.
+        function makeTaperedBlank(length, thickness, tipAngle, action) {
+            const exponent = { Moderate: 2, "Moderate-fast": 2.8, Fast: 4, "Extra-fast": 5.2 }[action] || 3;
+            const curvePoints = Array.from({ length: 49 }, (_, index) => {
+                const t = index / 48;
+                const bend = Math.pow(t, exponent) * Math.sin(tipAngle * Math.PI / 180) * length * 0.48;
+                return new three.Vector3(t * length, 0.07 - bend, 0);
+            });
+            const curve = new three.CatmullRomCurve3(curvePoints);
+            const geometry = makeVariableTube(curve, t => (0.009 + 0.055 * Math.pow(1 - t, 1.24)) * thickness);
             return { geometry, curve };
         }
 
@@ -1761,13 +2227,57 @@
             housing.position.set(-1.32, centerY, centerZ);
             housing.scale.multiplyScalar(reelScale);
             parent.add(housing);
+            const sidePlateRadius = (isCasting ? 0.29 : 0.31) * reelScale;
+            const sidePlateOffset = (isCasting ? 0.24 : 0.22) * reelScale;
+            for (const side of [-1, 1]) {
+                const sidePlate = new three.Mesh(
+                    new three.CylinderGeometry(sidePlateRadius, sidePlateRadius * 0.96, 0.045 * reelScale, 32),
+                    dark
+                );
+                sidePlate.rotation.x = Math.PI / 2;
+                sidePlate.position.set(-1.32, centerY, centerZ + side * sidePlateOffset);
+                parent.add(sidePlate);
+                const sideRim = new three.Mesh(
+                    new three.TorusGeometry(sidePlateRadius * 0.82, 0.012 * reelScale, 6, 32),
+                    accent
+                );
+                sideRim.position.set(-1.32, centerY, centerZ + side * (sidePlateOffset + 0.025 * reelScale));
+                parent.add(sideRim);
+                for (let screw = 0; screw < 3; screw++) {
+                    const angle = screw / 3 * Math.PI * 2;
+                    const fastener = new three.Mesh(
+                        new three.SphereGeometry(0.018 * reelScale, 8, 6),
+                        metal
+                    );
+                    fastener.position.set(
+                        -1.32 + Math.cos(angle) * sidePlateRadius * 0.62,
+                        centerY + Math.sin(angle) * sidePlateRadius * 0.62,
+                        centerZ + side * (sidePlateOffset + 0.029 * reelScale)
+                    );
+                    parent.add(fastener);
+                }
+            }
 
             const spoolRadius = (isSurf ? (modelName.includes("Long Cast") ? 0.45 : 0.38) : isCasting ? 0.2 : 0.26) * reelScale;
             const spoolWidth = isCasting ? 0.52 : isSurf ? 0.23 : 0.3;
             const spool = new three.Mesh(new three.CylinderGeometry(spoolRadius * 0.94, spoolRadius, spoolWidth * reelScale, 28), metal);
             spool.rotation.x = Math.PI / 2;
-            spool.position.set(-1.32, centerY, isCasting ? 0 : 0.46 * reelScale);
+            const spoolCenterZ = isCasting ? 0 : 0.46 * reelScale;
+            spool.position.set(-1.32, centerY, spoolCenterZ);
             parent.add(spool);
+            const lineMaterial = material(lineSelect.value.includes("Nylon") ? "#dfc58e" : "#b9d9c8", 0.82, 0.04);
+            for (let turn = 0; turn < 7; turn++) {
+                const winding = new three.Mesh(
+                    new three.TorusGeometry(spoolRadius * 0.9, 0.006 * reelScale, 5, 28),
+                    lineMaterial
+                );
+                winding.position.set(
+                    -1.32,
+                    centerY,
+                    spoolCenterZ + ((turn / 6) - 0.5) * spoolWidth * reelScale * 0.72
+                );
+                parent.add(winding);
+            }
             const spoolFaceZ = isCasting ? spoolWidth * reelScale / 2 + 0.015 : (0.46 + spoolWidth / 2) * reelScale + 0.015;
             const hub = new three.Mesh(new three.CylinderGeometry(0.1 * reelScale, 0.13 * reelScale, 0.055 * reelScale, 20), dark);
             hub.rotation.x = Math.PI / 2;
@@ -1819,8 +2329,8 @@
             parent.add(knob);
         }
 
-        function addWrap(parent, x, colorMaterial, y = 0.07, angle = 0, width = 0.1) {
-            const wrap = new three.Mesh(new three.CylinderGeometry(0.066, 0.066, width, 16), colorMaterial);
+        function addWrap(parent, x, colorMaterial, y = 0.07, angle = 0, width = 0.1, radius = 0.066) {
+            const wrap = new three.Mesh(new three.CylinderGeometry(radius, radius, width, 20), colorMaterial);
             wrap.rotation.z = Math.PI / 2 + angle;
             wrap.position.set(x, y, 0);
             parent.add(wrap);
@@ -1870,18 +2380,34 @@
             const blankThickness = 1 + powerIndex * 0.16;
 
             const rearGripLength = config.technique === "fondo" ? 2.05 : config.technique === "casting" ? 1.2 : 1.55;
-            const rearGripCenter = -2.575 - rearGripLength / 2;
+            const rearGripActualLength = config.gripShape === "split" ? rearGripLength * 0.84 : rearGripLength;
+            const rearGripStart = -2.575 - (rearGripLength + rearGripActualLength) / 2;
             const buttCap = material("#303a3e", 0.32, 0.55);
-            addCylinder(rodGroup, 0.085, 0.14, 0.25, buttCap, -4.25, 0, 0);
-            addCylinder(rodGroup, 0.11, 0.085, config.gripShape === "split" ? rearGripLength * 0.84 : rearGripLength, cork, rearGripCenter, 0, 0);
-            if (config.gripShape !== "split") addCylinder(rodGroup, 0.085, 0.095, 0.55, cork, -2.3, 0, 0);
-            addCylinder(rodGroup, 0.052, 0.08, 0.82, blank, -1.62, 0.055, 0);
+            addAxialPart(rodGroup, -4.375, 0.25, [[0, 0], [0.08, 0.105], [0.22, 0.14], [0.82, 0.14], [0.96, 0.115], [1, 0]], buttCap);
+            addCylinder(rodGroup, 0.135, 0.135, 0.06, metal, -4.39, 0.07, 0);
+            addAxialRing(rodGroup, -4.34, 0.07, 0, 0.135, 0.012, reelAccent);
+            addAxialPart(rodGroup, rearGripStart, rearGripActualLength, [
+                [0, 0], [0.025, 0.105], [0.09, 0.14], [0.2, 0.15], [0.4, 0.135],
+                [0.68, 0.105], [0.93, 0.083], [0.98, 0.078],
+                [1, config.gripShape === "split" ? 0 : 0.075]
+            ], cork);
+            if (config.gripShape !== "split") {
+                addAxialPart(rodGroup, -2.575, 0.55, [
+                    [0, 0.075], [0.04, 0.078], [0.18, 0.094], [0.46, 0.082], [0.86, 0.067], [0.97, 0.07], [1, 0]
+                ], cork);
+            }
+            addAxialPart(rodGroup, -2.03, 0.82, [
+                [0, 0], [0.04, 0.077], [0.14, 0.078], [0.86, 0.052], [0.97, 0.05], [1, 0]
+            ], blank);
+            addAxialRing(rodGroup, -2.02, 0.06, 0, 0.08, 0.01, trimAccent);
+            addAxialRing(rodGroup, -1.22, 0.06, 0, 0.055, 0.008, reelAccent);
             addCylinder(rodGroup, 0.075, 0.075, 0.1, metal, -1.2, 0.055, 0);
             addCylinder(rodGroup, 0.04, 0.067, 0.54, blank, -0.88, 0.06, 0);
 
             const blankStart = -0.61;
             const blankLength = 5.26;
             const flexLength = blankLength * lengthScale;
+            const blankRadiusAt = t => (0.009 + 0.055 * Math.pow(1 - t, 1.24)) * blankThickness;
             const { geometry: blankGeometry, curve } = makeTaperedBlank(flexLength, blankThickness, flexAngle, actionSelect.value);
             blankGroup.add(new three.Mesh(blankGeometry, blank));
             const tipCurvePoints = Array.from({ length: 7 }, (_, index) => curve.getPointAt(0.82 + index * 0.03));
@@ -1906,10 +2432,10 @@
                 for (const delta of [-0.12, 0.12]) {
                     const bandT = ferruleT + delta / flexLength;
                     const band = pointAt(bandT);
-                    addWrap(blankGroup, band.x, accent, band.y, angleAt(bandT));
+                    addWrap(blankGroup, band.x, accent, band.y, angleAt(bandT), 0.035, blankRadiusAt(bandT) * 1.08);
                     const trimT = bandT + 0.035 / flexLength;
                     const trim = pointAt(trimT);
-                    addWrap(blankGroup, trim.x, trimAccent, trim.y, angleAt(trimT), 0.022);
+                    addWrap(blankGroup, trim.x, trimAccent, trim.y, angleAt(trimT), 0.018, blankRadiusAt(trimT) * 1.1);
                 }
             }
             const guideMetal = darkMetal;
@@ -1924,13 +2450,22 @@
                 const angle = angleAt(t);
                 guideXs.push({ x, y: point.y, radius, t });
                 addGuide(blankGroup, x, radius, guideMetal, insert, guideSide, point.y, angle);
-                const wrapPoint = pointAt(t - 0.035 / flexLength);
-                addWrap(blankGroup, wrapPoint.x, accent, wrapPoint.y, angleAt(t - 0.035 / flexLength));
-                const trimT = t + 0.012 / flexLength;
-                const trimPoint = pointAt(trimT);
-                addWrap(blankGroup, trimPoint.x, trimAccent, trimPoint.y, angleAt(trimT), 0.022);
+                for (const footSide of [-1, 1]) {
+                    const wrapT = Math.max(0, Math.min(1, t + footSide * radius * 0.36 / flexLength));
+                    const wrapPoint = pointAt(wrapT);
+                    addWrap(blankGroup, wrapPoint.x, accent, wrapPoint.y, angleAt(wrapT), 0.045, blankRadiusAt(wrapT) * 1.08);
+                    for (const threadOffset of [-0.027, 0.027]) {
+                        const threadT = Math.max(0, Math.min(1, wrapT + threadOffset / flexLength));
+                        const threadPoint = pointAt(threadT);
+                        addWrap(blankGroup, threadPoint.x, trimAccent, threadPoint.y, angleAt(threadT), 0.012, blankRadiusAt(threadT) * 1.13);
+                    }
+                    const trimT = Math.max(0, Math.min(1, wrapT + 0.012 / flexLength));
+                    const trimPoint = pointAt(trimT);
+                    addWrap(blankGroup, trimPoint.x, trimAccent, trimPoint.y, angleAt(trimT), 0.016, blankRadiusAt(trimT) * 1.12);
+                }
             }
-            const tipTop = new three.Mesh(new three.TorusGeometry(0.05, 0.012, 5, 14), metal);
+            const tipRadius = blankRadiusAt(1);
+            const tipTop = new three.Mesh(new three.TorusGeometry(tipRadius * 1.45, tipRadius * 0.34, 6, 20), metal);
             tipTop.rotation.y = Math.PI / 2;
             tipTop.rotation.z = angleAt(1);
             tipTop.position.copy(pointAt(1));
@@ -1940,8 +2475,8 @@
             const rodName = rodCustomNameInput.value.trim() || `${profile.code} ${profile.name} ${lengthInput.value}`;
             if (rodNameOnObject.checked) {
                 const label = `${rodName} · ${formatLength(lengthInput.value)} · ${castSelect.value} · ${actionSelect.value} · ${powerSelect.value}`;
-                const namePlate = new three.Mesh(new three.PlaneGeometry(1.8, 0.25), nameMaterial(label));
-                namePlate.position.set(blankStart + 0.92, 0.14, 0.02);
+                const namePlate = new three.Mesh(new three.PlaneGeometry(1.25, 0.12), nameMaterial(label));
+                namePlate.position.set(blankStart + 0.82, 0.13, 0.065);
                 rodGroup.add(namePlate);
             }
 
@@ -1950,6 +2485,8 @@
             addCylinder(rodGroup, 0.095, 0.095, 0.07, reelAccent, -1.27, -0.075, 0);
             addCylinder(rodGroup, 0.105, 0.105, 0.055, metal, -1.75, -0.075, 0);
             addCylinder(rodGroup, 0.09, 0.09, 0.055, metal, -1.02, -0.075, 0);
+            addAxialRing(rodGroup, -1.78, -0.075, 0, 0.112, 0.012, reelAccent);
+            addAxialRing(rodGroup, -1.2, -0.075, 0, 0.105, 0.01, metal);
             if (config.technique === "casting") {
                 const triggerCurve = new three.CatmullRomCurve3([
                     new three.Vector3(-1.55, -0.1, 0.02),
@@ -1963,7 +2500,7 @@
             hookKeeper.position.set(-1.9, 0.1, 0.04);
             rodGroup.add(hookKeeper);
             if (config.grip === "sughero") {
-                for (let i = 0; i < 5; i++) addCylinder(rodGroup, 0.112, 0.112, 0.018, accent, -3.98 + i * 0.13, 0, 0, 12);
+                for (let i = 0; i < 5; i++) addWrap(rodGroup, -3.98 + i * 0.13, accent, 0, 0, 0.018, 0.112);
             }
 
             const reelKind = profile.reelKind;
@@ -2001,7 +2538,7 @@
             fishWeightState.textContent = `Carico: ${Number(fishWeightInput.value)} kg · Curvatura: ${Math.round(flexAngle)}°`;
             if (document.getElementById("rod-configurator").hidden) return;
             if (rodOrbit) {
-                rodOrbit.setFitScale((1.15 + (lengthScale - 1) * 0.52) * Math.max(1, 1.1 / (canvas.clientWidth / canvas.clientHeight)));
+                rodOrbit.setFitScale((1.15 + (lengthScale - 1) * 0.52) * Math.min(1, 0.95 / (canvas.clientWidth / canvas.clientHeight)));
             } else if (renderer && camera) {
                 renderer.render(scene, camera);
             }
@@ -2075,6 +2612,7 @@
             disposeLure();
             lureGroup = new three.Group();
             const length = Number(lureLengthInput.value) / 9 * 2.55;
+            const sectionScale = Math.pow(length / 2.55, 0.58);
             const body = lureMaterial(lureConfig.color, lureTypeSelect.value === "spoon" ? 0.2 : 0.3, lureTypeSelect.value === "spoon" ? 0.68 : 0.22, true);
             const belly = lureMaterial(lureConfig.belly, 0.35, 0.12);
             const metal = lureMaterial("#c8d3d4", 0.24, 0.8);
@@ -2115,91 +2653,263 @@
                 for (let i = 0; i < 9; i++) {
                     const dimple = new three.Mesh(new three.SphereGeometry(0.025, 8, 6), hammerMarks);
                     dimple.scale.set(1.7, 0.45, 1);
-                    dimple.position.set(-length * 0.38 + i * length * 0.095, 0.08 + Math.sin(i) * 0.12, 0.035);
+                    const x = -length * 0.38 + i * length * 0.095;
+                    const z = 0.08 + Math.sin(i) * 0.12;
+                    const dish = 0.12 * (1 - Math.pow(x / (length / 2), 2)) * (1 - Math.min(1, Math.abs(z) / 0.34));
+                    dimple.position.set(x, -0.08 - dish, z);
                     lureGroup.add(dimple);
                 }
+                const ridgePoints = Array.from({ length: 9 }, (_, index) => {
+                    const x = -length * 0.35 + index * length * 0.0875;
+                    const dish = 0.12 * (1 - Math.pow(x / (length / 2), 2));
+                    return new three.Vector3(x, -0.083 - dish, 0);
+                });
+                lureGroup.add(new three.Mesh(
+                    new three.TubeGeometry(new three.CatmullRomCurve3(ridgePoints), 40, 0.009, 6, false),
+                    metal
+                ));
                 labelZ = 0.36;
                 labelY = -0.03;
             } else if (lureTypeSelect.value === "soft") {
                 const curve = new three.CatmullRomCurve3([
                     new three.Vector3(-length * 0.5, 0, 0),
-                    new three.Vector3(-length * 0.28, 0.07, 0),
-                    new three.Vector3(0, -0.02, 0),
-                    new three.Vector3(length * 0.28, 0.06, 0),
-                    new three.Vector3(length * 0.5, 0.16, 0)
+                    new three.Vector3(-length * 0.34, 0.025, 0),
+                    new three.Vector3(-length * 0.12, -0.015, 0),
+                    new three.Vector3(length * 0.12, 0.012, 0),
+                    new three.Vector3(length * 0.34, 0.025, 0),
+                    new three.Vector3(length * 0.5, 0.12, 0)
                 ]);
                 const softBody = lureMaterial(lureConfig.color, 0.26, 0.04, true);
                 softBody.transmission = 0.22;
-                lureGroup.add(new three.Mesh(new three.TubeGeometry(curve, 56, 0.13, 14, false), softBody));
+                const softBodyGeometry = makeVariableTube(curve, t => {
+                    const shoulder = Math.min(1, t / 0.13);
+                    const tailTaper = Math.min(1, (1 - t) / 0.2);
+                    const volume = 0.045 + 0.085 * Math.pow(Math.sin(Math.PI * t), 0.55);
+                    return Math.max(0.018, volume * Math.min(shoulder, tailTaper));
+                }, 72, 18);
+                lureGroup.add(new three.Mesh(softBodyGeometry, softBody));
                 const bellyCurve = new three.CatmullRomCurve3([
-                    new three.Vector3(-length * 0.32, -0.07, 0.09),
-                    new three.Vector3(0, -0.09, 0.1),
-                    new three.Vector3(length * 0.28, 0.02, 0.08)
+                    new three.Vector3(-length * 0.27, -0.075, 0.045),
+                    new three.Vector3(-length * 0.04, -0.095, 0.055),
+                    new three.Vector3(length * 0.2, -0.075, 0.045)
                 ]);
-                lureGroup.add(new three.Mesh(new three.TubeGeometry(bellyCurve, 28, 0.055, 9, false), belly));
+                lureGroup.add(new three.Mesh(new three.TubeGeometry(bellyCurve, 32, 0.024, 8, false), belly));
                 for (let rib = 0; rib < 9; rib++) {
-                    const x = -length * 0.25 + rib * length * 0.062;
-                    const ring = new three.Mesh(new three.TorusGeometry(0.125, 0.012, 5, 16), belly);
+                    const t = 0.22 + rib * 0.065;
+                    const x = -length * 0.5 + t * length;
+                    const radius = 0.045 + 0.085 * Math.pow(Math.sin(Math.PI * t), 0.55);
+                    const ring = new three.Mesh(new three.TorusGeometry(radius * 0.92, 0.008, 5, 18), belly);
                     ring.rotation.y = Math.PI / 2;
-                    ring.position.set(x, 0, 0);
+                    ring.position.copy(curve.getPoint(t));
                     lureGroup.add(ring);
                 }
-                const tail = new three.Mesh(new three.SphereGeometry(0.19, 20, 12), softBody);
-                tail.scale.set(0.58, 1.6, 0.58);
-                tail.position.set(length * 0.48, 0.16, 0);
-                lureGroup.add(tail);
+                const pectoralShape = new three.Shape();
+                pectoralShape.moveTo(0, 0);
+                pectoralShape.quadraticCurveTo(0.12, -0.015, 0.19, -0.105);
+                pectoralShape.quadraticCurveTo(0.08, -0.09, -0.025, -0.045);
+                pectoralShape.closePath();
+                for (const side of [-1, 1]) {
+                    const pectoral = new three.Mesh(new three.ExtrudeGeometry(pectoralShape, {
+                        depth: 0.018,
+                        bevelEnabled: true,
+                        bevelSegments: 2,
+                        steps: 1,
+                        bevelSize: 0.008,
+                        bevelThickness: 0.006
+                    }), softBody);
+                    pectoral.position.set(-length * 0.08, -0.015, side * 0.085 - (side < 0 ? 0.018 : 0));
+                    pectoral.rotation.y = side * -0.16;
+                    lureGroup.add(pectoral);
+                }
+                const paddleShape = new three.Shape();
+                paddleShape.moveTo(-0.02, 0);
+                paddleShape.quadraticCurveTo(0.035, 0.12, 0.16, 0.18);
+                paddleShape.quadraticCurveTo(0.27, 0.15, 0.25, 0.04);
+                paddleShape.quadraticCurveTo(0.23, 0, 0.25, -0.04);
+                paddleShape.quadraticCurveTo(0.27, -0.15, 0.16, -0.18);
+                paddleShape.quadraticCurveTo(0.035, -0.12, -0.02, 0);
+                paddleShape.closePath();
+                const paddle = new three.Mesh(new three.ExtrudeGeometry(paddleShape, {
+                    depth: 0.045,
+                    bevelEnabled: true,
+                    bevelSegments: 3,
+                    steps: 1,
+                    bevelSize: 0.018,
+                    bevelThickness: 0.012
+                }), softBody);
+                paddle.position.set(length * 0.38, 0.12, -0.022);
+                lureGroup.add(paddle);
                 const jigHead = new three.Mesh(new three.SphereGeometry(0.17, 18, 12), bibMaterial);
                 jigHead.position.set(-length * 0.43, 0.015, 0);
                 lureGroup.add(jigHead);
-                const jigEye = new three.Mesh(new three.SphereGeometry(0.035, 10, 8), eyeIris);
-                jigEye.position.set(-length * 0.43, 0.07, 0.14);
-                lureGroup.add(jigEye);
+                for (const side of [-1, 1]) {
+                    const jigEye = new three.Mesh(new three.SphereGeometry(0.028, 12, 8), eyeIris);
+                    jigEye.position.set(-length * 0.44, 0.06, side * 0.13);
+                    lureGroup.add(jigEye);
+                    const jigPupil = new three.Mesh(new three.SphereGeometry(0.012, 8, 6), eyeBlack);
+                    jigPupil.position.set(-length * 0.44, 0.06, side * 0.153);
+                    lureGroup.add(jigPupil);
+                }
                 labelZ = 0.18;
             } else if (lureTypeSelect.value === "popper") {
-                const bodyMesh = new three.Mesh(new three.CylinderGeometry(0.17, 0.36, length * 0.68, 32, 1), body);
-                bodyMesh.rotation.z = Math.PI / 2;
-                lureGroup.add(bodyMesh);
-                const mouth = new three.Mesh(new three.TorusGeometry(0.24, 0.045, 8, 24), bibMaterial);
-                mouth.position.x = -length * 0.34;
+                const bodyProfile = [
+                    [-length * 0.5, 0.205], [-length * 0.47, 0.25], [-length * 0.38, 0.3],
+                    [-length * 0.18, 0.33], [length * 0.06, 0.315], [length * 0.27, 0.25],
+                    [length * 0.43, 0.15], [length * 0.5, 0]
+                ];
+                lureGroup.add(new three.Mesh(makeLatheAlongX(bodyProfile), body));
+                const cupProfile = [
+                    [-length * 0.5, 0.205], [-length * 0.485, 0.18], [-length * 0.46, 0.11],
+                    [-length * 0.43, 0.018]
+                ];
+                lureGroup.add(new three.Mesh(makeLatheAlongX(cupProfile), belly));
+                const mouth = new three.Mesh(new three.TorusGeometry(0.215, 0.025, 8, 36), metal);
+                mouth.rotation.y = Math.PI / 2;
+                mouth.position.x = -length * 0.5;
                 lureGroup.add(mouth);
-                const cup = new three.Mesh(new three.SphereGeometry(0.2, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), belly);
-                cup.rotation.z = Math.PI / 2;
-                cup.position.x = -length * 0.34;
-                lureGroup.add(cup);
-                labelZ = 0.4;
+                const mouthAccent = new three.Mesh(new three.TorusGeometry(0.18, 0.009, 6, 32), bibMaterial);
+                mouthAccent.rotation.y = Math.PI / 2;
+                mouthAccent.position.x = -length * 0.485;
+                lureGroup.add(mouthAccent);
+                for (let strand = -2; strand <= 2; strand++) {
+                    const fan = strand / 2;
+                    const skirtCurve = new three.CatmullRomCurve3([
+                        new three.Vector3(length * 0.42, 0.015 * fan, 0),
+                        new three.Vector3(length * 0.5, 0.045 * fan, 0.025 * fan),
+                        new three.Vector3(length * 0.58, 0.07 * fan, 0.045 * fan)
+                    ]);
+                    lureGroup.add(new three.Mesh(new three.TubeGeometry(skirtCurve, 12, 0.009, 5, false), bibMaterial));
+                }
+                labelZ = 0.355;
             } else {
-                const bodyMesh = new three.Mesh(new three.SphereGeometry(1, 32, 20), body);
-                bodyMesh.scale.set(length * 0.5, 0.22, 0.3);
+                const bodyProfile = [
+                    [-length * 0.5, 0], [-length * 0.46, 0.075], [-length * 0.39, 0.13],
+                    [-length * 0.27, 0.19], [-length * 0.08, 0.245], [length * 0.13, 0.25],
+                    [length * 0.3, 0.205], [length * 0.42, 0.13], [length * 0.48, 0.065],
+                    [length * 0.5, 0]
+                ];
+                const bodyMesh = new three.Mesh(makeLatheAlongX(bodyProfile, 48), body);
+                bodyMesh.scale.z = 0.82;
                 lureGroup.add(bodyMesh);
                 const bellyMesh = new three.Mesh(new three.SphereGeometry(1, 24, 16), belly);
-                bellyMesh.scale.set(length * 0.38, 0.095, 0.24);
-                bellyMesh.position.set(length * 0.02, -0.13, 0);
+                bellyMesh.scale.set(length * 0.33, 0.075, 0.18);
+                bellyMesh.position.set(length * 0.015, -0.14, 0);
                 lureGroup.add(bellyMesh);
-                const bib = new three.Mesh(new three.BoxGeometry(0.24, 0.025, 0.25), bibMaterial);
-                bib.position.set(-length * 0.47, -0.09, 0);
-                bib.rotation.z = -0.3;
+                const finScale = Math.max(0.55, Math.min(1.8, length / 2.55));
+                const finMaterial = lureMaterial(lureConfig.color, 0.48, 0.12);
+                finMaterial.color.multiplyScalar(0.62);
+                finMaterial.side = three.DoubleSide;
+                const finOptions = {
+                    depth: 0.024,
+                    bevelEnabled: true,
+                    bevelSegments: 2,
+                    steps: 1,
+                    bevelSize: 0.012,
+                    bevelThickness: 0.008
+                };
+                const dorsalShape = new three.Shape();
+                dorsalShape.moveTo(-0.3 * finScale, 0);
+                dorsalShape.quadraticCurveTo(-0.12 * finScale, 0.12, 0.08 * finScale, 0.16);
+                dorsalShape.quadraticCurveTo(0.2 * finScale, 0.09, 0.32 * finScale, 0.02);
+                dorsalShape.closePath();
+                const dorsalFin = new three.Mesh(new three.ExtrudeGeometry(dorsalShape, finOptions), finMaterial);
+                dorsalFin.position.set(length * 0.02, 0.16, -0.012);
+                lureGroup.add(dorsalFin);
+                const tailShape = new three.Shape();
+                tailShape.moveTo(0, 0);
+                tailShape.quadraticCurveTo(0.12 * finScale, 0.08, 0.16 * finScale, 0.14);
+                tailShape.quadraticCurveTo(0.24 * finScale, 0.1, 0.25 * finScale, 0.13);
+                tailShape.quadraticCurveTo(0.22 * finScale, 0.02, 0.24 * finScale, 0);
+                tailShape.quadraticCurveTo(0.22 * finScale, -0.02, 0.25 * finScale, -0.13);
+                tailShape.quadraticCurveTo(0.24 * finScale, -0.1, 0.16 * finScale, -0.14);
+                tailShape.quadraticCurveTo(0.12 * finScale, -0.08, 0, 0);
+                tailShape.closePath();
+                const tailFin = new three.Mesh(new three.ExtrudeGeometry(tailShape, finOptions), finMaterial);
+                tailFin.position.set(length * 0.45, 0, -0.012);
+                lureGroup.add(tailFin);
+                const analShape = new three.Shape();
+                analShape.moveTo(0, 0);
+                analShape.quadraticCurveTo(0.12 * finScale, -0.025, 0.2 * finScale, -0.13);
+                analShape.quadraticCurveTo(0.07 * finScale, -0.11, -0.08 * finScale, -0.035);
+                analShape.closePath();
+                const analFin = new three.Mesh(new three.ExtrudeGeometry(analShape, finOptions), finMaterial);
+                analFin.position.set(length * 0.16, -0.16, -0.012);
+                lureGroup.add(analFin);
+                const pectoralShape = new three.Shape();
+                pectoralShape.moveTo(0, 0);
+                pectoralShape.quadraticCurveTo(0.2 * finScale, -0.03, 0.28 * finScale, -0.16);
+                pectoralShape.quadraticCurveTo(0.08 * finScale, -0.13, -0.04 * finScale, -0.08);
+                pectoralShape.closePath();
+                for (const side of [-1, 1]) {
+                    const pectoralFin = new three.Mesh(new three.ExtrudeGeometry(pectoralShape, finOptions), finMaterial);
+                    pectoralFin.position.set(-length * 0.04, -0.02, side * 0.14 - (side < 0 ? 0.024 : 0));
+                    pectoralFin.rotation.y = side * -0.18;
+                    lureGroup.add(pectoralFin);
+                }
+                const pelvicShape = new three.Shape();
+                pelvicShape.moveTo(0, 0);
+                pelvicShape.quadraticCurveTo(0.08, -0.025, 0.13, -0.1);
+                pelvicShape.quadraticCurveTo(0.035, -0.085, -0.035, -0.04);
+                pelvicShape.closePath();
+                for (const side of [-1, 1]) {
+                    const pelvicFin = new three.Mesh(new three.ExtrudeGeometry(pelvicShape, finOptions), finMaterial);
+                    pelvicFin.position.set(-length * 0.03, -0.12, side * 0.105 - (side < 0 ? 0.024 : 0));
+                    pelvicFin.rotation.y = side * -0.18;
+                    lureGroup.add(pelvicFin);
+                }
+                const bibShape = new three.Shape();
+                bibShape.moveTo(0, 0);
+                bibShape.quadraticCurveTo(-0.045, -0.04, -0.16, -0.11);
+                bibShape.quadraticCurveTo(-0.27, -0.18, -0.32, -0.17);
+                bibShape.quadraticCurveTo(-0.31, -0.13, -0.22, -0.065);
+                bibShape.quadraticCurveTo(-0.08, -0.01, 0, 0);
+                bibShape.closePath();
+                const bib = new three.Mesh(new three.ExtrudeGeometry(bibShape, {
+                    depth: 0.04,
+                    bevelEnabled: true,
+                    bevelSegments: 3,
+                    steps: 1,
+                    bevelSize: 0.018,
+                    bevelThickness: 0.01
+                }), bibMaterial);
+                bib.position.set(-length * 0.4, -0.035, -0.02);
+                bib.rotation.z = -0.12;
                 lureGroup.add(bib);
-                const gill = new three.Mesh(new three.TorusGeometry(0.15, 0.012, 5, 20, Math.PI), metal);
-                gill.position.set(-length * 0.18, 0.015, 0.24);
-                lureGroup.add(gill);
-                const lateralLine = new three.Mesh(new three.BoxGeometry(length * 0.64, 0.012, 0.012), metal);
-                lateralLine.position.set(0, 0.04, 0.27);
-                lureGroup.add(lateralLine);
                 labelZ = 0.34;
             }
 
             if (lureTypeSelect.value === "minnow" || lureTypeSelect.value === "popper") {
+                const isPopper = lureTypeSelect.value === "popper";
+                const detailDepth = isPopper ? 0.29 : 0.205;
                 for (const side of [-1, 1]) {
-                    const eye = new three.Mesh(new three.SphereGeometry(0.085, 16, 12), eyeWhite);
-                    eye.position.set(-length * 0.28, 0.07, side * 0.24);
+                    const gillCurve = new three.CatmullRomCurve3([
+                        new three.Vector3(-length * 0.29, 0.15, side * detailDepth * 0.78),
+                        new three.Vector3(-length * 0.19, 0.08, side * detailDepth),
+                        new three.Vector3(-length * 0.16, -0.04, side * detailDepth * 0.98),
+                        new three.Vector3(-length * 0.22, -0.13, side * detailDepth * 0.82)
+                    ]);
+                    lureGroup.add(new three.Mesh(new three.TubeGeometry(gillCurve, 18, 0.008, 6, false), metal));
+                    const lateralCurve = new three.CatmullRomCurve3([
+                        new three.Vector3(-length * 0.12, 0.055, side * detailDepth),
+                        new three.Vector3(length * 0.08, 0.075, side * detailDepth * 0.96),
+                        new three.Vector3(length * 0.3, 0.045, side * detailDepth * 0.76),
+                        new three.Vector3(length * 0.42, 0.02, side * detailDepth * 0.5)
+                    ]);
+                    lureGroup.add(new three.Mesh(new three.TubeGeometry(lateralCurve, 28, 0.006, 5, false), metal));
+                }
+            }
+
+            if (lureTypeSelect.value === "minnow" || lureTypeSelect.value === "popper") {
+                for (const side of [-1, 1]) {
+                    const eye = new three.Mesh(new three.SphereGeometry(0.065, 16, 12), eyeWhite);
+                    eye.position.set(-length * 0.28, 0.07, side * 0.205);
                     lureGroup.add(eye);
-                    const pupil = new three.Mesh(new three.SphereGeometry(0.043, 12, 8), eyeBlack);
-                    pupil.position.set(-length * 0.27, 0.07, side * 0.29);
-                    lureGroup.add(pupil);
-                    const iris = new three.Mesh(new three.SphereGeometry(0.06, 12, 8), eyeIris);
-                    iris.position.set(-length * 0.28, 0.07, side * 0.30);
-                    pupil.position.z = side * 0.35;
+                    const iris = new three.Mesh(new three.SphereGeometry(0.043, 12, 8), eyeIris);
+                    iris.position.set(-length * 0.28, 0.07, side * 0.257);
                     lureGroup.add(iris);
+                    const pupil = new three.Mesh(new three.SphereGeometry(0.024, 12, 8), eyeBlack);
+                    pupil.position.set(-length * 0.27, 0.07, side * 0.294);
+                    lureGroup.add(pupil);
                 }
             }
 
@@ -2217,11 +2927,17 @@
 
             if (lureNameOnObject.checked) {
                 const name = lureCustomNameInput.value.trim() || `Cecina ${lureTypeNames[lureTypeSelect.value]}`;
-                const width = Math.max(0.75, Math.min(1.55, length * 0.65));
-                const plate = new three.Mesh(new three.PlaneGeometry(width, 0.18), nameMaterial(name, lureMaterials));
-                plate.position.set(0, labelY, labelZ);
-                lureGroup.add(plate);
+                const width = Math.max(0.55, Math.min(0.85, length * 0.34));
+                const mark = new three.Mesh(new three.PlaneGeometry(width, width / 7.5), lureMarkMaterial(name));
+                if (lureTypeSelect.value === "spoon") {
+                    mark.rotation.x = -Math.PI / 2;
+                    mark.position.set(0, 0.015, labelY);
+                } else {
+                    mark.position.set(0, labelY + 0.13, lureTypeSelect.value === "minnow" ? 0.208 : labelZ);
+                }
+                lureGroup.add(mark);
             }
+            lureGroup.scale.set(1, sectionScale, sectionScale);
             lureGroup.traverse(object => {
                 if (!object.isMesh) return;
                 object.castShadow = true;
@@ -2230,7 +2946,7 @@
             lureScene.add(lureGroup);
             if (document.getElementById("lure-configurator").hidden) return;
             if (lureOrbit) {
-                lureOrbit.setFitScale(Math.max(0.7, Number(lureLengthInput.value) / 9) * Math.max(1, 1.1 / (lureCanvas.clientWidth / lureCanvas.clientHeight)));
+                lureOrbit.setFitScale(0.72 * Math.max(0.7, Number(lureLengthInput.value) / 9) * Math.max(1, 0.9 / (lureCanvas.clientWidth / lureCanvas.clientHeight)));
             } else if (lureRenderer && lureCamera) {
                 lureRenderer.render(lureScene, lureCamera);
             }
@@ -2247,16 +2963,17 @@
             three = await import("three");
             ({ RoomEnvironment } = await import("three/addons/environments/RoomEnvironment.js"));
             scene = new three.Scene();
-            scene.background = new three.Color("#142f40");
+            scene.background = null;
             camera = new three.PerspectiveCamera(37, 1, 0.1, 100);
-            camera.position.set(0, 2.1, 12.2);
+            camera.position.set(1.6, 2.6, 11.8);
             camera.lookAt(0, -0.1, 0);
 
-            renderer = new three.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: "low-power" });
+            renderer = new three.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
+            renderer.setClearColor(0x000000, 0);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
             renderer.outputColorSpace = three.SRGBColorSpace;
             renderer.toneMapping = three.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.15;
+            renderer.toneMappingExposure = 1;
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = three.PCFSoftShadowMap;
             const pmremGenerator = new three.PMREMGenerator(renderer);
@@ -2267,8 +2984,8 @@
             scene.environment = environmentTarget.texture;
             scene.environmentIntensity = 0.62;
 
-            scene.add(new three.HemisphereLight("#d9f3f1", "#263642", 1.25));
-            rodKeyLight = new three.DirectionalLight("#fff1d2", 3);
+            scene.add(new three.HemisphereLight("#d9f3f1", "#263642", 0.95));
+            rodKeyLight = new three.DirectionalLight("#fff1d2", 2.45);
             rodKeyLight.position.set(-4, 8, 7);
             rodKeyLight.castShadow = true;
             rodKeyLight.shadow.mapSize.set(1024, 1024);
@@ -2280,11 +2997,11 @@
             rodKeyLight.shadow.camera.far = 20;
             rodKeyLight.shadow.bias = -0.00025;
             scene.add(rodKeyLight);
-            const rimLight = new three.DirectionalLight("#65c4c6", 2.4);
+            const rimLight = new three.DirectionalLight("#65c4c6", 1.7);
             rimLight.position.set(5, 2, -5);
             scene.add(rimLight);
 
-            const floorMaterial = new three.MeshStandardMaterial({ color: "#193545", roughness: 0.9, metalness: 0.05 });
+            const floorMaterial = new three.ShadowMaterial({ color: "#071923", opacity: 0.28 });
             const floor = new three.Mesh(new three.PlaneGeometry(200, 200), floorMaterial);
             floor.rotation.x = -Math.PI / 2;
             floor.position.y = -1.55;
@@ -2295,7 +3012,7 @@
             updateSummary();
             if (canvas.clientWidth && canvas.clientHeight) renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
             rodOrbit = orbitControls(canvas, camera, new three.Vector3(0.2, -0.1, 0), () => renderer.render(scene, camera), 12.4, 5, 38);
-            rodOrbit.setFitScale(1.15 * Math.max(1, 1.15 / (canvas.clientWidth / canvas.clientHeight)));
+            rodOrbit.setFitScale(1.15 * Math.min(1, 0.95 / (canvas.clientWidth / canvas.clientHeight)));
 
             resizeObserver = new ResizeObserver(() => {
                 const { width, height } = canvas.getBoundingClientRect();
@@ -2304,21 +3021,22 @@
                 camera.fov = width < 600 ? 45 : 37;
                 camera.updateProjectionMatrix();
                 renderer.setSize(width, height, false);
-                rodOrbit.setFitScale((1.15 + (Number(lengthInput.value) / 240 - 1) * 0.52) * Math.max(1, 1.15 / (canvas.clientWidth / canvas.clientHeight)));
+                rodOrbit.setFitScale((1.15 + (Number(lengthInput.value) / 240 - 1) * 0.52) * Math.min(1, 0.95 / (canvas.clientWidth / canvas.clientHeight)));
             });
             resizeObserver.observe(canvas);
             rodOrbit.update();
 
             try {
                 lureScene = new three.Scene();
-                lureScene.background = new three.Color("#142f40");
+                lureScene.background = null;
                 lureCamera = new three.PerspectiveCamera(38, 1, 0.1, 100);
-                lureCamera.position.set(0, 1.3, 4.7);
-                lureRenderer = new three.WebGLRenderer({ canvas: lureCanvas, antialias: true, alpha: false, powerPreference: "low-power" });
+                lureCamera.position.set(1.3, 1.7, 4.5);
+                lureRenderer = new three.WebGLRenderer({ canvas: lureCanvas, antialias: true, alpha: true, powerPreference: "low-power" });
+                lureRenderer.setClearColor(0x000000, 0);
                 lureRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
                 lureRenderer.outputColorSpace = three.SRGBColorSpace;
                 lureRenderer.toneMapping = three.ACESFilmicToneMapping;
-                lureRenderer.toneMappingExposure = 1.15;
+                lureRenderer.toneMappingExposure = 1;
                 lureRenderer.shadowMap.enabled = true;
                 lureRenderer.shadowMap.type = three.PCFSoftShadowMap;
                 const lurePmremGenerator = new three.PMREMGenerator(lureRenderer);
@@ -2328,8 +3046,8 @@
                 lurePmremGenerator.dispose();
                 lureScene.environment = lureEnvironmentTarget.texture;
                 lureScene.environmentIntensity = 0.62;
-                lureScene.add(new three.HemisphereLight("#d9f3f1", "#263642", 1.25));
-                const lureKeyLight = new three.DirectionalLight("#fff1d2", 3);
+                lureScene.add(new three.HemisphereLight("#d9f3f1", "#263642", 0.95));
+                const lureKeyLight = new three.DirectionalLight("#fff1d2", 2.45);
                 lureKeyLight.position.set(-4, 8, 7);
                 lureKeyLight.castShadow = true;
                 const shadowResolution = lurePreview.clientWidth < 600 ? 512 : 1024;
@@ -2340,10 +3058,10 @@
                 lureKeyLight.shadow.camera.bottom = -2;
                 lureKeyLight.shadow.camera.updateProjectionMatrix();
                 lureScene.add(lureKeyLight);
-                const lureRimLight = new three.DirectionalLight("#65c4c6", 2.4);
+                const lureRimLight = new three.DirectionalLight("#65c4c6", 1.7);
                 lureRimLight.position.set(5, 2, -5);
                 lureScene.add(lureRimLight);
-                const lureFloor = new three.Mesh(new three.PlaneGeometry(200, 200), new three.MeshStandardMaterial({ color: "#193545", roughness: 0.9, metalness: 0.05 }));
+                const lureFloor = new three.Mesh(new three.PlaneGeometry(200, 200), new three.ShadowMaterial({ color: "#071923", opacity: 0.28 }));
                 lureFloor.rotation.x = -Math.PI / 2;
                 lureFloor.position.y = -1.1;
                 lureFloor.receiveShadow = true;
@@ -2352,7 +3070,7 @@
                 if (lureCanvas.clientWidth && lureCanvas.clientHeight) lureRenderer.setSize(lureCanvas.clientWidth, lureCanvas.clientHeight, false);
                 lureOrbit = orbitControls(lureCanvas, lureCamera, new three.Vector3(0, 0, 0), () => lureRenderer.render(lureScene, lureCamera), 4.9, 2.2, 20);
                 if (!document.getElementById("lure-configurator").hidden) {
-                    lureOrbit.setFitScale(Math.max(0.7, Number(lureLengthInput.value) / 9) * Math.max(1, 1.1 / (lureCanvas.clientWidth / lureCanvas.clientHeight)));
+                    lureOrbit.setFitScale(0.72 * Math.max(0.7, Number(lureLengthInput.value) / 9) * Math.max(1, 0.9 / (lureCanvas.clientWidth / lureCanvas.clientHeight)));
                 }
                 lureResizeObserver = new ResizeObserver(() => {
                     const { width, height } = lureCanvas.getBoundingClientRect();
@@ -2361,7 +3079,7 @@
                     lureCamera.fov = width < 600 ? 45 : 38;
                     lureCamera.updateProjectionMatrix();
                     lureRenderer.setSize(width, height, false);
-                    lureOrbit.setFitScale(Math.max(0.7, Number(lureLengthInput.value) / 9) * Math.max(1, 1.1 / (lureCanvas.clientWidth / lureCanvas.clientHeight)));
+                    lureOrbit.setFitScale(0.72 * Math.max(0.7, Number(lureLengthInput.value) / 9) * Math.max(1, 0.9 / (lureCanvas.clientWidth / lureCanvas.clientHeight)));
                 });
                 lureResizeObserver.observe(lureCanvas);
                 if (!document.getElementById("lure-configurator").hidden) lureOrbit.update();
